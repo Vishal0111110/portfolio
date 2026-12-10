@@ -264,8 +264,9 @@ export default function Terminal({ isOpen: externalIsOpen, onToggle }: TerminalP
       setOutput([
         asciiArt,
         '',
-        'Welcome to Vishal\'s Terminal',
-        'Type "help" to see available commands',
+        'hello, vishal’s terminal is awake.',
+        'run "help" if you need a map. run "about" if you want the short version.',
+        'if you made it this far, say hi — or run "cpfact" for nerd trivia.',
         '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'
       ])
     }
@@ -1168,7 +1169,7 @@ Commands:
           
           return `
 ┌─────────────────────────────────────────────────────────────────┐
-│              NUMBER GUESSED! YOU WON!                            │
+│              NUMBER GUESSED! YOU WON!                             │
 └─────────────────────────────────────────────────────────────────┘
 
 VICTORY! ${rating}
@@ -1400,7 +1401,7 @@ Word: ${getHangmanDisplay(newWord, [])}
 
 How to Play:
    hangman [letter]  - Guess a letter (a-z)
-   hangman hint    - Reveal a letter (-50 points)
+   hangman hint    - Reveal a letter (penalty)
    
    Categories:
    hangman programming  - Programming languages
@@ -1704,8 +1705,8 @@ Need help? hangman hint
 └─────────────────────────────────────────────────────────────────┘
 
 Core Topics:
-  • Mathematical Algorithms - Number theory, combinatorics, geometry
-  • Greedy Algorithms - Making optimal local choices
+  • Mathematical algorithms - Number theory, combinatorics, geometry
+  • Greedy algorithms - Making optimal local choices
   • Binary Search - Finding elements in sorted arrays
   • Graph Algorithms - DFS, BFS, shortest paths, MST
   • Segment Trees - Range queries and updates
@@ -1977,6 +1978,38 @@ CLASSIC GREEDY PROBLEMS:
      return mst;
    }
 
+6. Prim's Algorithm:
+   Time: O((V + E) log V) | Space: O(V)
+   
+   function primMST(graph, start) {
+     const visited = new Set();
+     const mst = [];
+     const pq = new MinPriorityQueue();
+     let totalWeight = 0;
+     
+     visited.add(start);
+     for (const [neighbor, weight] of graph[start]) {
+       pq.enqueue({ u: start, v: neighbor, weight }, weight);
+     }
+     
+     while (!pq.isEmpty() && mst.length < graph.size - 1) {
+       const edge = pq.dequeue().element;
+       if (visited.has(edge.v)) continue;
+       
+       visited.add(edge.v);
+       mst.push(edge);
+       totalWeight += edge.weight;
+       
+       for (const [neighbor, weight] of graph[edge.v]) {
+         if (!visited.has(neighbor)) {
+           pq.enqueue({ u: edge.v, v: neighbor, weight }, weight);
+         }
+       }
+     }
+     
+     return { mst, totalWeight };
+   }
+
 WHEN GREEDY FAILS:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -2022,6 +2055,7 @@ PROBLEM IDENTIFICATION PATTERNS:
 • Resource Allocation: Maximize/minimize under constraints
 • Scheduling: Time-based optimization
 • Coding: Frequency-based optimization
+• Linear Programming: Optimize linear objective
 
 PROOF TECHNIQUES:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -2701,7 +2735,7 @@ class FenwickTree {
     this.n = size;
     this.operation = operation;
     this.inverse = inverse;
-    this.tree = new Array(size + 1).fill(0);
+    this.tree = new Array(size + 1);
   }
   
   update(index, delta) {
@@ -3518,8 +3552,7 @@ STRING OPERATIONS:
      let center = 0, right = 0;
      for (let i = 0; i < n; i++) {
        if (i < right) p[i] = Math.min(right - i, p[2 * center - i]);
-       while (i - p[i] - 1 >= 0 && i + p[i] + 1 < n && 
-              t[i - p[i] - 1] === t[i + p[i] + 1]) p[i]++;
+       while (i + p[i] < n && t[p[i]] === t[i + p[i]]) p[i]++;
        if (i + p[i] > right) { center = i; right = i + p[i]; }
      }
      return p; // p[i] = radius of palindrome centered at i
@@ -3786,7 +3819,9 @@ class SparseTable {
     this.log = new Array(this.n + 1);
     this.operation = operation;
     this.log[1] = 0;
-    for (let i = 2; i <= this.n; i++) this.log[i] = this.log[i >> 1] + 1;
+    for (let i = 2; i <= this.n; i++) {
+      this.log[i] = this.log[i >> 1] + 1;
+    }
     const k = this.log[this.n] + 1;
     this.st = Array(k).fill().map(() => new Array(this.n));
     this.st[0] = [...arr];
@@ -3950,8 +3985,8 @@ MAXIMUM FLOW:
        this.level.fill(-1);
        this.level[s] = 0;
        const q = [s];
-       for (let i = 0; i < q.length; i++) {
-         const u = q[i];
+       while (q.length > 0) {
+         const u = q.shift();
          for (const e of this.graph[u]) {
            if (e.cap > 0 && this.level[e.to] < 0) {
              this.level[e.to] = this.level[u] + 1;
@@ -3993,7 +4028,7 @@ MAXIMUM FLOW:
    }
 
 MINIMUM CUT:
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Max-Flow Min-Cut Theorem:
 - Maximum flow equals capacity of minimum s-t cut
@@ -4052,7 +4087,7 @@ class MinCostMaxFlow {
            const e = this.graph[v][i];
            if (e.capacity > 0 && dist[e.to] > dist[v] + e.cost + h[v] - h[e.to]) {
              dist[e.to] = dist[v] + e.cost + h[v] - h[e.to];
-             prevv[e.to] = v;
+             prevv[e.to] = { node: v, edge: e };
              preve[e.to] = i;
              pq.push([dist[e.to], e.to]);
            }
@@ -4061,13 +4096,13 @@ class MinCostMaxFlow {
        if (dist[t] === Infinity) return -1; // Cannot flow more
        for (let v = 0; v < n; v++) h[v] += dist[v];
        let d = maxf;
-       for (let v = t; v !== s; v = prevv[v]) {
+       for (let v = t; v !== s; v = prevv[v].node) {
          d = Math.min(d, this.graph[prevv[v]][preve[v]].capacity);
        }
        maxf -= d;
        res += d * h[t];
-       for (let v = t; v !== s; v = prevv[v]) {
-         const e = this.graph[prevv[v]][preve[v]];
+       for (let v = t; v !== s; v = prevv[v].node) {
+         const e = prevv[v].edge;
          e.capacity -= d;
          this.graph[v][e.rev].capacity += d;
        }

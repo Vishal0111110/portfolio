@@ -7,12 +7,12 @@ export const personalInfo = {
     codeforces: "ArminArlert69"
   },
   /** One-line stance under the name — specific beats generic labels */
-  tagline: "Algorithmic thinker · Backend engineer — ships calm systems under hard constraints",
-  summary: "I enjoy solving hard problems, figuring out what makes things inefficient, and building systems that just work. Whether it’s algorithms or large-scale systems, I like keeping things simple, efficient, and thoughtfully designed.",
+  tagline: "currently building things at hsbc · previously interned at hsbc and providence",
+  summary: "hello people, i’m vishal. codeforces expert (1734) · codechef 5★ (2029). into problem solving, backend engineering, and figuring out why a system is slow. if you’ve made it this far, get a like :)",
   /** Locked spine for copy + layout decisions (“broadcast / signal”) */
   metaphorCue: {
-    label: "Broadcast · signal",
-    line: "Optimize for SNR under constraint — fewer moving parts, tighter feedback loops."
+    label: "current process",
+    line: "read the constraint → remove the waste → ship, measure, repeat."
   },
   /** Chapter: how you work (Experience → Method → Projects on the page) */
   method: {

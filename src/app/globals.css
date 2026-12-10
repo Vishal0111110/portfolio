@@ -105,14 +105,38 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-weight: 400;
   line-height: 1.6;
 }
 
-/* Display serif for chapter titles & case studies — loaded via next/font (`--font-display`) */
+/* chapter titles and case studies use the terminal-style mono stack */
 .font-display {
-  font-family: var(--font-display), ui-serif, Georgia, 'Times New Roman', serif;
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* lower-case visual language across every screen and control */
+body,
+body * {
+  text-transform: lowercase !important;
+}
+
+body,
+input,
+textarea,
+select,
+button {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.font-display {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* keep explicit user/profile/url strings case-sensitive */
+.preserve-case,
+.preserve-case * {
+  text-transform: none !important;
 }
 
 /* Custom animations for premium hero section */
