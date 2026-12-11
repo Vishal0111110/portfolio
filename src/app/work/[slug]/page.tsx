@@ -46,14 +46,14 @@ export default function CaseStudyPage({ params }: Props) {
       <header className="border-b border-[var(--color-medium-gray)]/70">
         <div className="max-w-3xl mx-auto px-4 py-8 sm:py-12 safe-area-left safe-area-right">
           <p className="text-[10px] uppercase tracking-[0.14em] text-[var(--color-nothing-red)] mb-3">Case study</p>
-          <h1 className="font-display text-xl sm:text-2xl font-normal text-[var(--color-nothing-red)] tracking-tight mb-3">{project.name}</h1>
-          <p className="text-sm text-[var(--color-nothing-red)] leading-[1.6] font-normal">{caseStudy.headline}</p>
-          <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2">
+          <h1 className="font-display text-2xl sm:text-3xl font-normal text-white tracking-tight mb-3">{project.name}</h1>
+          <p className="max-w-2xl text-sm text-[var(--color-accent-gray)] leading-[1.6] font-normal">{caseStudy.headline}</p>
+          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
             <a
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs uppercase tracking-[0.12em] text-[var(--color-nothing-red)] hover:text-[var(--color-white)] transition-colors"
+              className="text-xs uppercase tracking-[0.12em] text-[var(--color-white)] hover:text-[var(--color-nothing-red)] transition-colors"
             >
               Repository →
             </a>
@@ -64,17 +64,23 @@ export default function CaseStudyPage({ params }: Props) {
         </div>
       </header>
 
-      <main className="max-w-3xl mx-auto px-4 py-10 sm:py-14 space-y-5 sm:space-y-6 safe-area-left safe-area-right">
-        {fields.map(({ key, label }) => (
-          <TiltCard key={key} className="glass-mono rounded-xl border border-[var(--color-nothing-red)]/30 p-4 sm:p-5 border-l-2 border-l-[var(--color-nothing-red)]">
-            <section aria-labelledby={`cs-${key}`}>
-              <h2 id={`cs-${key}`} className="font-display text-base text-[var(--color-nothing-red)] mb-2 font-normal tracking-tight">
-                {label}
-              </h2>
-              <p className="text-[var(--color-off-white)] leading-[1.6] text-sm font-normal">{caseStudy[key]}</p>
-            </section>
-          </TiltCard>
-        ))}
+      <main className="max-w-3xl mx-auto px-4 py-8 sm:py-12 safe-area-left safe-area-right">
+        <div className="border-l border-[var(--color-medium-gray)]/60 pl-5 sm:pl-7 space-y-7 sm:space-y-9">
+          {fields.map(({ key, label }, index) => (
+            <TiltCard key={key} className="relative rounded-lg border border-[var(--color-medium-gray)]/55 p-4 sm:p-5">
+              <span className="absolute -left-[calc(1.25rem+1px)] sm:-left-[calc(1.75rem+1px)] top-5 h-2 w-2 rounded-full border border-[var(--color-nothing-red)] bg-[var(--color-off-black)]" aria-hidden="true" />
+              <section aria-labelledby={`cs-${key}`}>
+                <div className="mb-2 flex items-baseline gap-3">
+                  <span className="text-[10px] tabular-nums text-[var(--color-nothing-red)]">{String(index + 1).padStart(2, '0')}</span>
+                  <h2 id={`cs-${key}`} className="font-display text-base text-white font-normal tracking-tight">
+                    {label}
+                  </h2>
+                </div>
+                <p className="text-[var(--color-off-white)] leading-[1.65] text-sm font-normal">{caseStudy[key]}</p>
+              </section>
+            </TiltCard>
+          ))}
+        </div>
       </main>
 
       <footer className="border-t border-[var(--color-medium-gray)]/60 py-8 sm:py-10">

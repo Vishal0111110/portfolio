@@ -103,12 +103,12 @@ export default function ContactPopup({ isOpen, onClose, contact }: ContactPopupP
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7"></path>
                   </svg>
                 </div>
-                <h3 className="font-display text-lg sm:text-xl font-normal tracking-tight text-white mb-2">Message sent</h3>
+                <h3 className="font-display text-lg sm:text-xl font-normal tracking-tight text-[var(--color-nothing-red)] mb-2">Message sent</h3>
 <p className="text-[var(--color-accent-gray)] text-sm px-2 md:px-0 leading-[1.55]">Your message has been sent successfully. I&#39;ll get back to you within 24-48 hours.</p>
                 <button
                   ref={firstFocusableRef}
                   onClick={onClose}
-                  className={`w-full sm:w-auto px-6 py-3 mt-4 glass-mono text-[var(--color-off-white)] rounded-lg font-normal text-xs uppercase tracking-[0.08em] transition-all duration-200 touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-white)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-dark-gray)] ${CARD_HOVER}`}
+                  className={`w-full sm:w-auto px-6 py-3 mt-4 glass-mono text-[var(--color-nothing-red)] border border-[var(--color-nothing-red)]/35 rounded-lg font-normal text-xs uppercase tracking-[0.08em] transition-all duration-200 touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-nothing-red)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-dark-gray)] ${CARD_HOVER}`}
                 >
                   Close
                 </button>
@@ -118,13 +118,13 @@ export default function ContactPopup({ isOpen, onClose, contact }: ContactPopupP
               {/* Form */}
               <div className="flex-1 min-h-0 p-3 sm:p-4 md:p-5 lg:p-6 overflow-y-auto overflow-x-hidden overscroll-contain smooth-mobile-scroll max-h-[72dvh] sm:max-h-[calc(95vh-6rem)] lg:max-h-[calc(90vh-4rem)] scrollbar-thin scrollbar-thumb-[var(--color-light-gray)] scrollbar-track-transparent scrollbar-thumb-rounded-full">
                 <div className="mb-4 sm:mb-5 lg:mb-6">
-                  <h2 id="contact-title" className="font-display text-lg font-normal tracking-tight text-white mb-1.5">Get in touch</h2>
+                  <h2 id="contact-title" className="font-display text-lg font-normal tracking-tight text-[var(--color-nothing-red)] mb-1.5">Get in touch</h2>
 <p className="text-[var(--color-accent-gray)] text-sm font-normal leading-[1.55]">Share a little context and I will get back with the best next step.</p>
                 </div>
                 <form ref={formRef} onSubmit={handleSubmit} className="space-y-3 sm:space-y-4 lg:space-y-5 pb-8" aria-label="Contact form">
                   {/* Personal Details */}
                   <fieldset className="space-y-2 sm:space-y-3 lg:space-y-4">
-                    <legend className="text-[10px] sm:text-xs font-normal uppercase tracking-[0.1em] text-[var(--color-accent-gray)] mb-2">Personal details *</legend>
+                    <legend className="text-[10px] sm:text-xs font-normal uppercase tracking-[0.1em] text-[var(--color-nothing-red)] mb-2">Personal details *</legend>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 md:gap-4">
                       <div>
                         <label htmlFor="fullName" className="sr-only">Full Name</label>
@@ -184,7 +184,7 @@ export default function ContactPopup({ isOpen, onClose, contact }: ContactPopupP
 
                   {/* Contact Intent */}
                   <fieldset className="space-y-1 sm:space-y-2 lg:space-y-3">
-                    <legend className="text-[10px] sm:text-xs font-normal uppercase tracking-[0.1em] text-[var(--color-accent-gray)] mb-2">Contact intent *</legend>
+                    <legend className="text-[10px] sm:text-xs font-normal uppercase tracking-[0.1em] text-[var(--color-nothing-red)] mb-2">Contact intent *</legend>
                     <label htmlFor="subject" className="sr-only">Select Query Type</label>
                     <select
                       id="subject"
@@ -205,7 +205,7 @@ export default function ContactPopup({ isOpen, onClose, contact }: ContactPopupP
 
                   {/* Message */}
                   <fieldset className="space-y-1 sm:space-y-2 lg:space-y-3">
-                    <legend className="text-[10px] sm:text-xs font-normal uppercase tracking-[0.1em] text-[var(--color-accent-gray)] mb-2">Message *</legend>
+                    <legend className="text-[10px] sm:text-xs font-normal uppercase tracking-[0.1em] text-[var(--color-nothing-red)] mb-2">Message *</legend>
                     <label htmlFor="message" className="sr-only">Your Message</label>
                     <textarea
                       id="message"
@@ -221,7 +221,7 @@ export default function ContactPopup({ isOpen, onClose, contact }: ContactPopupP
 
                   {/* Response Preferences */}
                   <fieldset className="space-y-2 sm:space-y-3 lg:space-y-4">
-                    <legend className="text-[10px] sm:text-xs font-normal uppercase tracking-[0.1em] text-[var(--color-accent-gray)] mb-2">Response preferences *</legend>
+                    <legend className="text-[10px] sm:text-xs font-normal uppercase tracking-[0.1em] text-[var(--color-nothing-red)] mb-2">Response preferences *</legend>
                     <div className="space-y-2 lg:space-y-3">
                       <div>
                         <span className="block text-[var(--color-off-white)]/85 mb-1 lg:mb-2 text-xs">Preferred contact method</span>
@@ -317,7 +317,7 @@ export default function ContactPopup({ isOpen, onClose, contact }: ContactPopupP
                   <button
                     type="submit"
                     ref={firstFocusableRef}
-                    className={`w-full glass-mono text-[var(--color-off-white)] py-3 px-4 rounded-lg font-normal tracking-[0.08em] uppercase text-xs transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-white)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-dark-gray)] min-h-[44px] ${CARD_HOVER}`}
+                    className={`w-full glass-mono text-[var(--color-nothing-red)] border border-[var(--color-nothing-red)]/35 py-3 px-4 rounded-lg font-normal tracking-[0.08em] uppercase text-xs transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-nothing-red)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-dark-gray)] min-h-[44px] ${CARD_HOVER}`}
                   >
                     Send Message
                   </button>
@@ -339,7 +339,7 @@ export default function ContactPopup({ isOpen, onClose, contact }: ContactPopupP
                         </svg>
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="text-[var(--color-off-white)] font-normal group-hover:text-[var(--color-white)] transition-colors text-xs">Email</div>
+                        <div className="text-[var(--color-nothing-red)] font-normal group-hover:text-[var(--color-white)] transition-colors text-xs">Email</div>
                         <div className="text-[var(--color-accent-gray)] truncate text-[10px] hidden lg:block">{contact.email}</div>
                       </div>
                     </TiltCard>
@@ -353,7 +353,7 @@ export default function ContactPopup({ isOpen, onClose, contact }: ContactPopupP
                       </svg>
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="text-[var(--color-off-white)]/90 font-normal text-xs">Location</div>
+                      <div className="text-[var(--color-nothing-red)] font-normal text-xs">Location</div>
                       <div className="text-[var(--color-accent-gray)] truncate text-[10px] hidden lg:block">{contact.location}</div>
                     </div>
                   </div>
@@ -371,7 +371,7 @@ export default function ContactPopup({ isOpen, onClose, contact }: ContactPopupP
                       </svg>
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="text-[var(--color-off-white)] font-normal group-hover:text-[var(--color-white)] transition-colors text-xs">LinkedIn</div>
+                      <div className="text-[var(--color-nothing-red)] font-normal group-hover:text-[var(--color-white)] transition-colors text-xs">LinkedIn</div>
                       <div className="text-[var(--color-accent-gray)] truncate text-[10px] hidden lg:block">/{contact.linkedin}</div>
                     </div>
                     </TiltCard>
@@ -388,7 +388,7 @@ export default function ContactPopup({ isOpen, onClose, contact }: ContactPopupP
                       <img src="/cf-image.png" alt="Codeforces" width="20" height="20" className="w-4 h-4 sm:w-5 lg:w-6 sm:h-5 lg:h-6" loading="lazy" decoding="async" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="text-[var(--color-off-white)] font-normal group-hover:text-[var(--color-white)] transition-colors text-xs">Codeforces</div>
+                      <div className="text-[var(--color-nothing-red)] font-normal group-hover:text-[var(--color-white)] transition-colors text-xs">Codeforces</div>
                       <div className="text-[var(--color-accent-gray)] truncate text-[10px] hidden lg:block">{contact.codeforces}</div>
                     </div>
                     </TiltCard>
