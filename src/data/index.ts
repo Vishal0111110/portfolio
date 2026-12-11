@@ -1,7 +1,7 @@
 // Barrel file for all data exports
 // Phase 8: Data Structure Reorganization
 
-export { personalInfo, type PersonalInfo, type NowEntry } from './personalInfo'
+export { personalInfo, type PersonalInfo, type NowEntry, type TasteEntry, type TasteItem } from './personalInfo'
 export { experience, type Experience } from './experience'
 export { education, type Education } from './education'
 export { projects, type Projects } from './projects'

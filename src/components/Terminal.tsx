@@ -311,6 +311,8 @@ export default function Terminal({ isOpen: externalIsOpen, onToggle }: TerminalP
         return `
 Available Commands:
   help          - Show this help message
+  now           - Show what Vishal is working on right now
+  taste         - Show movies, series, comics, manga, and music
   about         - Display information about Vishal
   skills        - Show technical skills
   experience    - Show work experience
@@ -362,6 +364,36 @@ Available Commands:
   datastructures- Advanced data structures
   flowalgo      - Flow algorithms (Max Flow, Min Cut)
   geometryalgo  - Geometry algorithms
+        `
+      }
+    },
+    now: {
+      name: 'now',
+      description: 'Show what Vishal is working on right now',
+      handler: () => {
+        return `
+┌─────────────────────────────────────────────────────────────────┐
+│                           RIGHT NOW                              │
+└─────────────────────────────────────────────────────────────────┘
+
+${resumeData.now.map(entry => `  ${entry.label.padEnd(12)} ${entry.text}`).join('\n\n')}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        `
+      }
+    },
+    taste: {
+      name: 'taste',
+      description: 'Show movies, series, comics, manga, and music',
+      handler: () => {
+        return `
+┌─────────────────────────────────────────────────────────────────┐
+│                        CURRENTLY INTO                            │
+└─────────────────────────────────────────────────────────────────┘
+
+${resumeData.taste.map(entry => `  ${entry.label.padEnd(10)} ${entry.items.map(item => item.name).join(' · ')}`).join('\n')}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
         `
       }
     },
@@ -660,7 +692,10 @@ Professional Profiles:
       handler: () => {
         return `
 drwxr-xr-x  home/
+drwxr-xr-x  now/
+drwxr-xr-x  taste/
 drwxr-xr-x  experience/
+drwxr-xr-x  method/
 drwxr-xr-x  projects/
 drwxr-xr-x  skills/
 drwxr-xr-x  achievements/
@@ -673,7 +708,7 @@ drwxr-xr-x  certifications/
       description: 'Navigate to a section',
       handler: (args) => {
         const section = args[0]
-        const sections = ['home', 'experience', 'projects', 'skills', 'achievements']
+        const sections = ['home', 'now', 'taste', 'experience', 'method', 'projects', 'skills', 'achievements', 'certifications']
         
         if (section && sections.includes(section)) {
           document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' })

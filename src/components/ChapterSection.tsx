@@ -28,10 +28,10 @@ export default function ChapterSection({
       ref={ref}
       id={sectionId}
       aria-labelledby={titleId}
-      className="relative z-10 px-4 py-16 sm:py-20 max-w-5xl mx-auto safe-area-left safe-area-right"
+      className="relative z-10 px-4 py-12 sm:py-16 max-w-5xl mx-auto safe-area-left safe-area-right"
     >
       <div className="lg:grid lg:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] lg:gap-x-12 xl:gap-x-16 lg:items-start">
-        <header className={`mb-9 lg:mb-0 lg:sticky lg:top-24 lg:self-start animate-slide-up ${isInView ? 'is-visible' : ''}`}>
+        <header className={`mb-6 lg:mb-0 lg:sticky lg:top-24 lg:self-start animate-slide-up ${isInView ? 'is-visible' : ''}`}>
           <p className="text-[10px] uppercase tracking-[0.16em] text-[var(--color-nothing-red)] mb-2">{eyebrow}</p>
           <h2 id={titleId} className="font-display text-2xl sm:text-3xl font-normal tracking-tight leading-[1.15] text-white text-left">
             {title}

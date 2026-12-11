@@ -28,6 +28,7 @@ import MethodSection from '@/components/MethodSection'
 
 import ProjectSection from '@/components/ProjectSection'
 import NowSection from '@/components/NowSection'
+import TasteSection from '@/components/TasteSection'
 import TiltCard from '@/components/TiltCard'
 
 import { CARD_HOVER } from '@/lib/cardHover'
@@ -445,6 +446,8 @@ export default function Home() {
       <main id="main-content" role="main">
 
       <NowSection entries={resumeData.now} />
+
+      <TasteSection entries={resumeData.taste} />
 
       <ExperienceSection experience={resumeData.experience} />
 

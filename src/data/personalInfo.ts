@@ -4,6 +4,16 @@ export type NowEntry = {
   href?: string
 }
 
+export type TasteItem = {
+  name: string
+  href?: string
+}
+
+export type TasteEntry = {
+  label: string
+  items: TasteItem[]
+}
+
 export const personalInfo = {
   name: "Buyyarapu Vishal",
   location: "Hyderabad, India",
@@ -18,11 +28,11 @@ export const personalInfo = {
   now: [
     {
       label: "cp",
-      text: "back on the grind. project euler, deeper problem solving, and candidate master before my birthday."
+      text: "project euler, cp practice, and candidate master before my birthday."
     },
     {
       label: "reading",
-      text: "dune by frank herbert. needed context before dune 3 becomes an argument."
+      text: "dune by frank herbert. working on the context before dune 3 starts arguments."
     },
     {
       label: "reading",
@@ -31,9 +41,58 @@ export const personalInfo = {
     },
     {
       label: "building",
-      text: "a haproxy-like side project and backtests for us-market strategies on my trading engine."
+      text: "a haproxy-like project and us market strategy backtests on my trading engine."
     }
   ] satisfies NowEntry[],
+  taste: [
+    {
+      label: "movies",
+      items: [
+        { name: "dune" },
+        { name: "arrival" },
+        { name: "inception" },
+        { name: "joker" },
+        { name: "interstellar" }
+      ]
+    },
+    {
+      label: "series",
+      items: [
+        { name: "the big bang theory" },
+        { name: "how i met your mother" },
+        { name: "dark" },
+        { name: "arcane" }
+      ]
+    },
+    {
+      label: "comics",
+      items: [
+        { name: "batman: the long halloween" },
+        { name: "ultimate spider-man" },
+        { name: "watchmen" }
+      ]
+    },
+    {
+      label: "manga",
+      items: [
+        { name: "berserk" },
+        { name: "vinland saga" },
+        { name: "vagabond" },
+        { name: "monster" }
+      ]
+    },
+    {
+      label: "music",
+      items: [
+        { name: "kun faya kun", href: "https://open.spotify.com/search/Kun%20Faya%20Kun" },
+        { name: "kabira encore", href: "https://open.spotify.com/search/Kabira%20Encore" },
+        { name: "nadaan parindey", href: "https://open.spotify.com/search/Nadaan%20Parindey" },
+        { name: "safarnama", href: "https://open.spotify.com/search/Safarnama" },
+        { name: "the night we met", href: "https://open.spotify.com/search/The%20Night%20We%20Met" },
+        { name: "yellow", href: "https://open.spotify.com/search/Yellow%20Coldplay" }
+      ]
+    }
+  ] satisfies TasteEntry[],
   /** Locked spine for copy + layout decisions (“broadcast / signal”) */
   metaphorCue: {
     label: "current process",

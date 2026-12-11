@@ -36,6 +36,37 @@ export const terminalCommands: Command[] = [
     }
   },
   {
+    name: 'now',
+    aliases: ['rightnow', 'current'],
+    description: 'Show what Vishal is working on right now',
+    handler: () => {
+      const lines = ['Right Now:', '']
+      personalInfo.now.forEach(entry => {
+        lines.push(`${entry.label}: ${entry.text}`)
+        if (entry.href) lines.push(`  Link: ${entry.href}`)
+        lines.push('')
+      })
+      return lines
+    }
+  },
+  {
+    name: 'taste',
+    aliases: ['interests', 'favorites'],
+    description: 'Show movies, series, comics, manga, and music',
+    handler: () => {
+      const lines = ['Currently Into:', '']
+      personalInfo.taste.forEach(entry => {
+        lines.push(`${entry.label}:`)
+        entry.items.forEach(item => {
+          const href = 'href' in item ? item.href : undefined
+          lines.push(`  • ${item.name}${href ? ` — ${href}` : ''}`)
+        })
+        lines.push('')
+      })
+      return lines
+    }
+  },
+  {
     name: 'about',
     aliases: ['info', 'whoami'],
     description: 'Display personal information and summary',
