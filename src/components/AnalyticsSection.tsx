@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import ChapterSection from '@/components/ChapterSection'
+import TiltCard from '@/components/TiltCard'
+import { CARD_HOVER } from '@/lib/cardHover'
 
 interface AggregateRow {
   label: string
@@ -90,7 +92,7 @@ export default function AnalyticsSection() {
         {analytics?.available ? (
           <div className="grid gap-x-6 sm:grid-cols-3 sm:gap-x-5">
             {groups.map((group) => (
-              <div key={group.label} className="border-b border-[var(--color-medium-gray)]/45 py-3 last:border-0 sm:border-0">
+              <TiltCard key={group.label} className={`border-b border-[var(--color-medium-gray)]/45 px-2 py-3 last:border-0 sm:border-0 ${CARD_HOVER}`}>
                 <p className="mb-2 text-[10px] tracking-[0.1em] text-[var(--color-nothing-red)]">{group.label}</p>
                 {group.rows.length ? (
                   <ul className="space-y-1.5">
@@ -104,7 +106,7 @@ export default function AnalyticsSection() {
                 ) : (
                   <p className="text-[11px] text-[var(--color-accent-gray)]">not enough visits yet</p>
                 )}
-              </div>
+              </TiltCard>
             ))}
           </div>
         ) : (

@@ -23,7 +23,7 @@ export default function ProjectSection({ projects, showAll = false, onToggle }: 
               className={`glass-mono p-4 sm:p-5 rounded-xl ${CARD_HOVER} touch-manipulation mobile-card relative overflow-hidden animate-slide-up stagger-${Math.min(index + 1, 6)} is-visible`}
             >
               <article className="block w-full h-full">
-              <span className="absolute top-4 right-4 text-[10px] tracking-[0.08em] text-[var(--color-accent-gray)] tabular-nums opacity-70">
+              <span className="absolute top-4 right-4 text-[10px] tracking-[0.08em] text-[var(--color-nothing-red)] tabular-nums opacity-80">
                 {String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
               </span>
               <div className="flex flex-col gap-2 mb-3 pr-14">
@@ -47,7 +47,7 @@ export default function ProjectSection({ projects, showAll = false, onToggle }: 
               <ul className="space-y-2 text-sm font-normal text-gray-300 mb-4">
                 {project.description.map((item, idx) => (
                   <li key={idx} className="flex items-start text-sm font-normal leading-[1.55]">
-                    <span className="text-[var(--color-accent-gray)] mr-2.5 mt-1.5 flex-shrink-0">•</span>
+                    <span className="text-[var(--color-nothing-red)] mr-2.5 mt-1.5 flex-shrink-0">•</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -57,7 +57,7 @@ export default function ProjectSection({ projects, showAll = false, onToggle }: 
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs uppercase tracking-[0.12em] text-[var(--color-accent-gray)] hover:text-[var(--color-nothing-red)] transition-colors"
+                  className="text-xs uppercase tracking-[0.12em] text-[var(--color-nothing-red)] hover:text-[var(--color-white)] transition-colors"
                 >
                   Repository →
                 </a>

@@ -326,7 +326,7 @@ export default function ContactPopup({ isOpen, onClose, contact }: ContactPopupP
 
               {/* Direct Contact Info */}
               <div className="lg:w-72 xl:w-80 p-2.5 sm:p-3 md:p-4 lg:p-5 bg-[var(--color-off-black)]/40 rounded-lg lg:rounded-2xl mx-2.5 sm:mx-3 md:mx-4 lg:mx-5 mt-2.5 sm:mt-3 lg:mt-0 mb-2.5 sm:mb-3 lg:mb-5 border border-[var(--color-medium-gray)]/70 lg:border-l lg:border-r-0 lg:border-t-0 lg:border-b-0">
-                <h3 className="text-xs uppercase tracking-[0.12em] text-[var(--color-accent-gray)] mb-2 sm:mb-3 lg:mb-4 text-center">Direct contact</h3>
+                <h3 className="text-xs uppercase tracking-[0.12em] text-[var(--color-nothing-red)] mb-2 sm:mb-3 lg:mb-4 text-center">Direct contact</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5 sm:gap-2 lg:gap-3">
                   <a
                     href={`mailto:${contact.email}?subject=Contact from Portfolio&body=Hi Vishal,`}

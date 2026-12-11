@@ -68,7 +68,7 @@ export default function CaseStudyPage({ params }: Props) {
         {fields.map(({ key, label }) => (
           <TiltCard key={key} className="glass-mono rounded-xl border border-[var(--color-medium-gray)]/60 p-4 sm:p-5">
             <section aria-labelledby={`cs-${key}`}>
-              <p className="text-[10px] sm:text-xs uppercase tracking-[0.12em] text-[var(--color-accent-gray)] mb-2">
+              <p className="text-[10px] sm:text-xs uppercase tracking-[0.12em] text-[var(--color-nothing-red)] mb-2">
                 {label}
               </p>
               <h2 id={`cs-${key}`} className="font-display text-base text-white mb-2 font-normal tracking-tight">

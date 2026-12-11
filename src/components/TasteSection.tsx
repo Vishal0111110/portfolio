@@ -1,4 +1,6 @@
 import ChapterSection from '@/components/ChapterSection'
+import TiltCard from '@/components/TiltCard'
+import { CARD_HOVER } from '@/lib/cardHover'
 import type { TasteEntry } from '@/data'
 
 export default function TasteSection({ entries, onRecommend }: { entries: TasteEntry[]; onRecommend: () => void }) {
@@ -13,7 +15,7 @@ export default function TasteSection({ entries, onRecommend }: { entries: TasteE
       compact
     >
       {featuredTrack ? (
-        <div className="mb-4 flex items-center justify-between gap-4 border-y border-[var(--color-medium-gray)]/70 py-3 sm:mb-5 sm:py-4">
+        <TiltCard className={`mb-4 flex items-center justify-between gap-4 border-y border-[var(--color-medium-gray)]/70 px-2 py-3 sm:mb-5 sm:py-4 ${CARD_HOVER}`}>
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--color-nothing-red)]/50 text-xs text-[var(--color-nothing-red)]" aria-hidden="true">
               ♫
@@ -36,11 +38,11 @@ export default function TasteSection({ entries, onRecommend }: { entries: TasteE
               listen ↗
             </a>
           ) : null}
-        </div>
+        </TiltCard>
       ) : null}
       <div className="grid gap-x-6 sm:grid-cols-2 sm:gap-x-8">
         {entries.map((entry) => (
-          <article key={entry.label} className="border-t border-[var(--color-medium-gray)]/60 py-3">
+          <TiltCard key={entry.label} className={`border-t border-[var(--color-medium-gray)]/60 px-2 py-3 ${CARD_HOVER}`}>
             <p className="mb-2 text-[10px] tracking-[0.12em] text-[var(--color-nothing-red)]">
               {entry.label}
             </p>
@@ -65,7 +67,7 @@ export default function TasteSection({ entries, onRecommend }: { entries: TasteE
                 )}
               </div>
             ) : null}
-          </article>
+          </TiltCard>
         ))}
       </div>
       <div className="mt-3 border-t border-[var(--color-medium-gray)]/60 pt-3">

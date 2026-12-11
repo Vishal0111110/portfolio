@@ -74,7 +74,7 @@ const SKILL_TIER_KEYS = ['dailyDrivers', 'comfortable', 'exploring'] as const
 
 const UNIFIED_CARD_CLASS = 'glass-mono rounded-xl border border-[var(--color-medium-gray)]/60 p-4 sm:p-5'
 const UNIFIED_CARD_INTERACTIVE_CLASS = `${UNIFIED_CARD_CLASS} ${CARD_HOVER} touch-manipulation mobile-card relative overflow-hidden`
-const SECTION_LABEL_CLASS = 'text-[10px] sm:text-xs uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[var(--color-accent-gray)] mb-2'
+const SECTION_LABEL_CLASS = 'text-[10px] sm:text-xs uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[var(--color-nothing-red)] mb-2'
 const SECTION_HEADING_CLASS = 'font-display text-xl sm:text-2xl font-normal tracking-tight text-white mb-4'
 const CARD_TITLE_CLASS = 'text-sm font-normal tracking-[0.005em] text-[var(--color-off-white)]'
 const CARD_SUBTEXT_CLASS = 'text-sm font-normal text-[var(--color-accent-gray)] leading-[1.55]'
@@ -456,7 +456,8 @@ export default function Home() {
 
           <div>
 
-            <h2 id="skills-heading" className="font-display text-xl sm:text-2xl font-normal tracking-tight text-white mb-4 sm:mb-8">Technical Skills</h2>
+            <p className="text-[10px] sm:text-xs uppercase tracking-[0.12em] text-[var(--color-nothing-red)] mb-2">Stack</p>
+        <h2 id="skills-heading" className="font-display text-xl sm:text-2xl font-normal tracking-tight text-white mb-4 sm:mb-8">Technical Skills</h2>
 
             <div className="space-y-4 sm:space-y-8">
 
@@ -600,6 +601,7 @@ export default function Home() {
 
       <section id="achievements" aria-labelledby="achievements-heading" className="relative z-10 px-4 py-14 sm:py-16 max-w-4xl mx-auto">
 
+        <p className="text-[10px] sm:text-xs uppercase tracking-[0.12em] text-[var(--color-nothing-red)] mb-2 text-center">Recognition</p>
         <h2 id="achievements-heading" className="font-display text-xl sm:text-2xl font-normal tracking-tight text-white mb-6 sm:mb-8 text-center">Achievements</h2>
 
         <div className="relative space-y-6 sm:space-y-8">
@@ -677,6 +679,7 @@ export default function Home() {
 
       <section id="certifications" aria-labelledby="certifications-heading" className="relative z-10 px-4 py-14 sm:py-16 max-w-4xl mx-auto pb-24 sm:pb-32">
 
+        <p className="text-[10px] sm:text-xs uppercase tracking-[0.12em] text-[var(--color-nothing-red)] mb-2 text-center">Credentials</p>
         <h2 id="certifications-heading" className="font-display text-xl sm:text-2xl font-normal tracking-tight text-white mb-6 sm:mb-8 text-center">Certifications</h2>
 
         <div className="relative space-y-6 sm:space-y-8">

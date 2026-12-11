@@ -69,7 +69,7 @@ export default function ExperienceSection({ experience }: { experience: Experien
             {/* Company Header */}
             <div className="mb-4">
               <h3 className="text-sm font-normal text-white">{group.company}</h3>
-              <p className="text-xs text-gray-400 mt-0.5">{group.location}</p>
+              <p className="text-xs text-[var(--color-nothing-red)] mt-0.5">{group.location}</p>
             </div>
 
             {/* Roles with Timeline */}
@@ -99,18 +99,18 @@ export default function ExperienceSection({ experience }: { experience: Experien
                           <h4 className="text-sm font-normal tracking-tight leading-tight text-white mb-1.5">
                             {role.position}
                           </h4>
-                          <span className="inline-block px-2 py-0.5 text-[10px] uppercase tracking-[0.2em] bg-gray-800/50 text-gray-300 rounded border border-gray-700">
+                          <span className="inline-block px-2 py-0.5 text-[10px] uppercase tracking-[0.2em] bg-gray-800/50 text-[var(--color-nothing-red)] rounded border border-[var(--color-nothing-red)]/35">
                             {role.type}
                           </span>
                         </div>
-                        <span className="text-gray-400 mt-2 sm:mt-0 text-[10px] sm:text-xs tracking-[0.02em] whitespace-nowrap">
+                        <span className="text-[var(--color-nothing-red)] mt-2 sm:mt-0 text-[10px] sm:text-xs tracking-[0.02em] whitespace-nowrap">
                           {role.period}
                         </span>
                       </div>
                       <ul className="space-y-2 text-gray-300">
                         {role.description.map((item, idx) => (
                           <li key={idx} className="flex items-start text-sm font-normal leading-[1.55]">
-                            <span className="text-[var(--color-accent-gray)] mr-2.5 mt-1.5 flex-shrink-0">•</span>
+                            <span className="text-[var(--color-nothing-red)] mr-2.5 mt-1.5 flex-shrink-0">•</span>
                             <span>{item}</span>
                           </li>
                         ))}
