@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isIP } from 'node:net';
 import { initializeApp, getApps, cert } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import { Resend } from 'resend';
@@ -14,6 +15,9 @@ interface VisitorData {
   latitude: number | null;
   longitude: number | null;
   timezone: string | null;
+  isp: string | null;
+  organization: string | null;
+  asn: string | null;
   user_agent: string;
   referrer: string | null;
   timestamp: Date;
@@ -30,6 +34,9 @@ interface IPGeolocationData {
   latitude: number | null;
   longitude: number | null;
   timezone: string | null;
+  isp: string | null;
+  organization: string | null;
+  asn: string | null;
 }
 
 // Environment variables
@@ -61,26 +68,43 @@ function getFirebaseDB() {
 // Fetch IP geolocation data
 async function getIPGeolocation(ip: string): Promise<IPGeolocationData> {
   try {
-    const response = await fetch(`http://ip-api.com/json/${ip}`);
+    const fields = 'ip,success,message,city,region,country,country_code,continent,latitude,longitude,timezone.id,connection.asn,connection.org,connection.isp';
+    const response = await fetch(`https://ipwho.is/${encodeURIComponent(ip)}?fields=${fields}`, {
+      cache: 'no-store',
+    });
     if (!response.ok) {
       throw new Error('Failed to fetch geolocation data');
     }
     const data = await response.json();
+    if (!data.success) throw new Error(data.message || 'IP lookup failed');
+    const connection = data.connection || {};
     return {
-      ip: data.query || ip,
+      ip: data.ip || ip,
       city: data.city || null,
-      region: data.regionName || null,
+      region: data.region || null,
       country: data.country || null,
-      country_code: data.countryCode || null,
-      continent: null,
-      latitude: data.lat || null,
-      longitude: data.lon || null,
-      timezone: data.timezone || null,
+      country_code: data.country_code || null,
+      continent: data.continent || null,
+      latitude: data.latitude || null,
+      longitude: data.longitude || null,
+      timezone: data.timezone?.id || null,
+      isp: connection.isp || null,
+      organization: connection.org || null,
+      asn: connection.asn ? String(connection.asn) : null,
     };
   } catch (error) {
     console.error('Error fetching IP geolocation:', error);
-    return { ip, city: null, region: null, country: null, country_code: null, continent: null, latitude: null, longitude: null, timezone: null };
+    return { ip, city: null, region: null, country: null, country_code: null, continent: null, latitude: null, longitude: null, timezone: null, isp: null, organization: null, asn: null };
   }
+}
+
+function maskPublicIp(ip: string): string {
+  if (ip.includes('.')) {
+    const octets = ip.split('.');
+    return octets.length === 4 ? `${octets[0]}.${octets[1]}.x.x` : 'masked';
+  }
+  if (ip.includes(':')) return `${ip.split(':').slice(0, 2).join(':')}:…`;
+  return 'masked';
 }
 
 // Send email notification
@@ -130,6 +154,14 @@ async function sendVisitorEmail(visitorData: VisitorData) {
                 <td style="padding: 8px; color: #666;">${visitorData.country || 'Unknown'} (${visitorData.country_code || 'N/A'})</td>
               </tr>
               <tr>
+                <td style="padding: 8px; font-weight: bold; color: #333;">ISP / Organization:</td>
+                <td style="padding: 8px; color: #666;">${visitorData.isp || 'Unknown'} / ${visitorData.organization || 'Unknown'}</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px; font-weight: bold; color: #333;">ASN:</td>
+                <td style="padding: 8px; color: #666;">${visitorData.asn ? `AS${visitorData.asn}` : 'Unknown'}</td>
+              </tr>
+              <tr>
                 <td style="padding: 8px; font-weight: bold; color: #333;">Coordinates:</td>
                 <td style="padding: 8px; color: #666;">${visitorData.latitude && visitorData.longitude ? `${visitorData.latitude}, ${visitorData.longitude}` : 'N/A'}</td>
               </tr>
@@ -176,7 +208,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { ip, user_agent, referrer, path } = body;
 
-    if (!ip || !user_agent) {
+    if (typeof ip !== 'string' || isIP(ip) === 0 || typeof user_agent !== 'string' || !user_agent) {
       return NextResponse.json(
         { error: 'Missing required fields: ip and user_agent' },
         { status: 400 }
@@ -197,6 +229,9 @@ export async function POST(request: NextRequest) {
       latitude: geoData.latitude,
       longitude: geoData.longitude,
       timezone: geoData.timezone,
+      isp: geoData.isp,
+      organization: geoData.organization,
+      asn: geoData.asn,
       user_agent,
       referrer: referrer || null,
       timestamp: new Date(),
@@ -233,8 +268,11 @@ export async function POST(request: NextRequest) {
       success: true, 
       message: 'Visitor tracked successfully',
       data: {
-        ip: visitorData.ip,
+        ip: maskPublicIp(visitorData.ip),
         location: visitorData.city ? `${visitorData.city}, ${visitorData.country}` : 'Unknown',
+        isp: visitorData.isp,
+        organization: visitorData.organization,
+        asn: visitorData.asn,
         timestamp: visitorData.timestamp,
       }
     });
