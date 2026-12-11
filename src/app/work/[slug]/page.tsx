@@ -46,8 +46,8 @@ export default function CaseStudyPage({ params }: Props) {
       <header className="border-b border-[var(--color-medium-gray)]/70">
         <div className="max-w-3xl mx-auto px-4 py-8 sm:py-12 safe-area-left safe-area-right">
           <p className="text-[10px] uppercase tracking-[0.14em] text-[var(--color-nothing-red)] mb-3">Case study</p>
-          <h1 className="font-display text-3xl sm:text-4xl font-normal text-white tracking-tight mb-3">{project.name}</h1>
-          <p className="text-sm sm:text-base text-[var(--color-accent-gray)] leading-[1.6]">{caseStudy.headline}</p>
+          <h1 className="font-display text-2xl sm:text-3xl font-normal text-white tracking-tight mb-3">{project.name}</h1>
+          <p className="text-xs sm:text-sm text-[var(--color-accent-gray)] leading-[1.6]">{caseStudy.headline}</p>
           <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2">
             <a
               href={project.link}
@@ -71,10 +71,10 @@ export default function CaseStudyPage({ params }: Props) {
               <p className="text-[10px] sm:text-xs uppercase tracking-[0.12em] text-[var(--color-accent-gray)] mb-2">
                 {label}
               </p>
-              <h2 id={`cs-${key}`} className="font-display text-lg sm:text-xl text-white mb-2 font-normal tracking-tight">
+              <h2 id={`cs-${key}`} className="font-display text-sm sm:text-base text-white mb-2 font-normal tracking-tight">
                 {label}
               </h2>
-              <p className="text-[var(--color-off-white)] leading-[1.65] text-sm sm:text-base tracking-[0.005em]">{caseStudy[key]}</p>
+              <p className="text-[var(--color-off-white)] leading-[1.6] text-xs sm:text-sm font-normal">{caseStudy[key]}</p>
             </section>
           </TiltCard>
         ))}

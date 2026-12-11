@@ -4577,7 +4577,7 @@ PRECISION NOTES:
   return (
     <div
       ref={terminalRef}
-      className="fixed inset-4 sm:inset-8 md:inset-12 lg:inset-16 bg-[var(--color-off-black)] border border-[var(--color-medium-gray)] rounded-lg shadow-2xl z-[var(--z-terminal)] flex flex-col font-mono text-sm sm:text-base"
+      className="fixed inset-4 sm:inset-8 md:inset-12 lg:inset-16 bg-[var(--color-off-black)] border border-[var(--color-medium-gray)] rounded-lg shadow-2xl z-[var(--z-terminal)] flex flex-col font-mono text-xs sm:text-[13px] font-normal"
       onClick={() => inputRef.current?.focus()}
     >
       {/* Terminal Header */}
@@ -4586,7 +4586,7 @@ PRECISION NOTES:
           <div className="w-3 h-3 rounded-full bg-red-500"></div>
           <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
           <div className="w-3 h-3 rounded-full bg-green-500"></div>
-          <span className="ml-4 text-[var(--color-accent-gray)] text-xs sm:text-sm">vishal@portfolio</span>
+          <span className="ml-4 text-[var(--color-accent-gray)] text-[10px] sm:text-xs">vishal@portfolio</span>
         </div>
         <button
           onClick={() => {
@@ -4627,7 +4627,7 @@ PRECISION NOTES:
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            className="flex-1 bg-transparent border-none outline-none text-[var(--color-off-white)] font-mono"
+            className="flex-1 bg-transparent border-none outline-none text-xs sm:text-[13px] text-[var(--color-off-white)] font-mono font-normal"
             style={{ fontFamily: 'var(--font-jetbrains-mono)' }}
             placeholder="Type a command..."
             autoComplete="off"

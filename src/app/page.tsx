@@ -304,7 +304,7 @@ export default function Home() {
 
             <p className="text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[var(--color-nothing-red)] mb-2">{resumeData.metaphorCue.label}</p>
 
-            <p className="text-xs sm:text-sm text-[var(--color-accent-gray)] leading-[1.6] font-light">{resumeData.metaphorCue.line}</p>
+            <p className="text-xs sm:text-sm text-[var(--color-accent-gray)] leading-[1.6] font-normal">{resumeData.metaphorCue.line}</p>
 
           </div>
 
@@ -314,7 +314,7 @@ export default function Home() {
 
           <div className="animate-in slide-in-from-right-8 duration-1000 delay-900 mb-10">
 
-            <p className="text-sm sm:text-base text-[var(--color-off-white)] leading-[1.65] max-w-2xl mx-auto text-center font-light">
+            <p className="text-sm sm:text-base text-[var(--color-off-white)] leading-[1.65] max-w-2xl mx-auto text-center font-normal">
 
               {resumeData.summary}
 
@@ -326,7 +326,7 @@ export default function Home() {
 
           <div className="flex flex-col items-center gap-3 mt-4 animate-in slide-in-from-bottom-8 duration-1000 delay-1100">
 
-            <p className="text-sm sm:text-base font-sans font-medium text-[var(--color-accent-gray)] tracking-[0.1em] uppercase">
+            <p className="text-xs sm:text-sm font-normal text-[var(--color-accent-gray)] tracking-[0.08em] uppercase">
 
               {resumeData.location}
 

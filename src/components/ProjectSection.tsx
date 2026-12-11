@@ -40,7 +40,7 @@ export default function ProjectSection({ projects, showAll = false, onToggle }: 
                 <p className="text-xs text-[var(--color-accent-gray)] leading-[1.45] break-words">{meta}</p>
               </div>
               {project.outcome ? (
-                <p className="text-sm text-[var(--color-off-white)] font-medium leading-[1.5] mb-3.5 border-l border-[var(--color-nothing-red)]/40 pl-3">
+                <p className="text-sm text-[var(--color-off-white)] font-normal leading-[1.5] mb-3.5 border-l border-[var(--color-nothing-red)]/40 pl-3">
                   {project.outcome}
                 </p>
               ) : null}
