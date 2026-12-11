@@ -12,5 +12,6 @@ export const sections: Section[] = [
   { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
   { id: 'achievements', label: 'Achievements' },
-  { id: 'certifications', label: 'Certifications' }
+  { id: 'certifications', label: 'Certifications' },
+  { id: 'analytics', label: 'Analytics' }
 ]

@@ -29,6 +29,7 @@ import MethodSection from '@/components/MethodSection'
 import ProjectSection from '@/components/ProjectSection'
 import NowSection from '@/components/NowSection'
 import TasteSection from '@/components/TasteSection'
+import AnalyticsSection from '@/components/AnalyticsSection'
 import TiltCard from '@/components/TiltCard'
 
 import { CARD_HOVER } from '@/lib/cardHover'
@@ -753,6 +754,8 @@ export default function Home() {
         </div>
 
       </section>
+
+      <AnalyticsSection />
 
       </main>{/* End Main Content */}
 

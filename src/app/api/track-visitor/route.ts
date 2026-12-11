@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isIP } from 'node:net';
 import { initializeApp, getApps, cert } from 'firebase-admin/app';
-import { getFirestore } from 'firebase-admin/firestore';
+import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import { Resend } from 'resend';
+import { projects } from '@/data/projects';
+
+const PUBLIC_VISITOR_THRESHOLD = 5;
+const PUBLIC_ANALYTICS_COLLECTION = 'visitor_analytics_public';
 
 // Types
 interface VisitorData {
@@ -105,6 +109,31 @@ function maskPublicIp(ip: string): string {
   }
   if (ip.includes(':')) return `${ip.split(':').slice(0, 2).join(':')}:…`;
   return 'masked';
+}
+
+function getPublicPage(path: string): { id: string; label: string } {
+  if (path === '/') return { id: 'page_home', label: 'home' };
+
+  const projectSlug = path.match(/^\/work\/([a-z0-9-]+)$/i)?.[1];
+  const project = projects.find((entry) => entry.slug === projectSlug);
+  if (project?.slug) return { id: `page_${project.slug}`, label: project.name };
+
+  return { id: 'page_other', label: 'other pages' };
+}
+
+function getPublicReferrer(referrer: string | null): string {
+  if (!referrer) return 'direct';
+
+  try {
+    const host = new URL(referrer).hostname.toLowerCase();
+    if (host.includes('linkedin')) return 'linkedin';
+    if (host.includes('github')) return 'github';
+    if (host.includes('google')) return 'google';
+    if (host.includes('bing')) return 'bing';
+    return 'other';
+  } catch {
+    return 'other';
+  }
 }
 
 // Send email notification
@@ -242,8 +271,35 @@ export async function POST(request: NextRequest) {
     const firebaseDB = getFirebaseDB();
     if (firebaseDB) {
       try {
-        await firebaseDB.collection('visitors').add(visitorData);
-        console.log('Visitor data stored in Firebase Firestore');
+        const batch = firebaseDB.batch();
+        batch.set(firebaseDB.collection('visitors').doc(), visitorData);
+
+        const aggregateCollection = firebaseDB.collection(PUBLIC_ANALYTICS_COLLECTION);
+        batch.set(aggregateCollection.doc('summary'), {
+          kind: 'summary',
+          totalVisits: FieldValue.increment(1),
+          updatedAt: FieldValue.serverTimestamp(),
+        }, { merge: true });
+
+        const page = getPublicPage(visitorData.path || '/');
+        const countryCode = visitorData.country_code?.toLowerCase().replace(/[^a-z]/g, '') || 'unknown';
+        const referrerSource = getPublicReferrer(visitorData.referrer);
+        const counters = [
+          { id: page.id, kind: 'page', label: page.label },
+          { id: `country_${countryCode}`, kind: 'country', label: visitorData.country || 'unknown' },
+          { id: `source_${referrerSource}`, kind: 'source', label: referrerSource },
+        ];
+
+        counters.forEach(({ id, kind, label }) => {
+          batch.set(aggregateCollection.doc(id), {
+            kind,
+            label,
+            count: FieldValue.increment(1),
+          }, { merge: true });
+        });
+
+        await batch.commit();
+        console.log('Visitor and aggregate data stored in Firebase Firestore');
       } catch (dbError) {
         console.error('Error storing visitor data in Firebase:', dbError);
         console.error('Firebase config check:', {
@@ -268,7 +324,8 @@ export async function POST(request: NextRequest) {
       success: true, 
       message: 'Visitor tracked successfully',
       data: {
-        ip: maskPublicIp(visitorData.ip),
+        ip: visitorData.ip,
+        maskedIp: maskPublicIp(visitorData.ip),
         location: visitorData.city ? `${visitorData.city}, ${visitorData.country}` : 'Unknown',
         isp: visitorData.isp,
         organization: visitorData.organization,
@@ -283,5 +340,40 @@ export async function POST(request: NextRequest) {
       { error: 'Failed to track visitor' },
       { status: 500 }
     );
+  }
+}
+
+export const dynamic = 'force-dynamic';
+
+export async function GET() {
+  const firebaseDB = getFirebaseDB();
+  if (!firebaseDB) {
+    return NextResponse.json({ available: false }, { status: 200 });
+  }
+
+  try {
+    const snapshot = await firebaseDB.collection(PUBLIC_ANALYTICS_COLLECTION).get();
+    const counters = snapshot.docs.map((doc: { data: () => Record<string, unknown> }) => doc.data());
+    const summary = counters.find((counter: any) => counter.kind === 'summary');
+    const visibleCounters = (kind: string) => counters
+      .filter((counter: any) => counter.kind === kind && Number(counter.count) >= PUBLIC_VISITOR_THRESHOLD)
+      .map((counter: any) => ({ label: String(counter.label), count: Number(counter.count) }))
+      .sort((left: { count: number }, right: { count: number }) => right.count - left.count)
+      .slice(0, 5);
+
+    const totalVisits = Number(summary?.totalVisits || 0);
+    return NextResponse.json({
+      available: true,
+      totalVisits: totalVisits >= PUBLIC_VISITOR_THRESHOLD ? totalVisits : null,
+      countries: visibleCounters('country'),
+      pages: visibleCounters('page'),
+      sources: visibleCounters('source'),
+      updatedAt: summary?.updatedAt instanceof Date ? summary.updatedAt.toISOString() : null,
+    }, {
+      headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' },
+    });
+  } catch (error) {
+    console.error('Error reading public visitor aggregates:', error);
+    return NextResponse.json({ available: false }, { status: 503 });
   }
 }

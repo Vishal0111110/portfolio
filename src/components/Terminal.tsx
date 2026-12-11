@@ -304,6 +304,14 @@ export default function Terminal({ isOpen: externalIsOpen, onToggle }: TerminalP
 
   // Terminal commands - Professional and meaningful
   const commands: Record<string, Command> = {
+    analytics: {
+      name: 'analytics',
+      description: 'Jump to public visitor aggregates',
+      handler: () => {
+        document.getElementById('analytics')?.scrollIntoView({ behavior: 'smooth' })
+        return 'opening public aggregate analytics...'
+      }
+    },
     help: {
       name: 'help',
       description: 'List all available commands',
@@ -313,6 +321,7 @@ Available Commands:
   help          - Show this help message
   now           - Show what Vishal is working on right now
   taste         - Show movies, series, comics, manga, and music
+  analytics     - Show public visitor aggregates
   about         - Display information about Vishal
   skills        - Show technical skills
   experience    - Show work experience
@@ -696,6 +705,7 @@ drwxr-xr-x  projects/
 drwxr-xr-x  skills/
 drwxr-xr-x  achievements/
 drwxr-xr-x  certifications/
+drwxr-xr-x  analytics/
         `
       }
     },
@@ -704,7 +714,7 @@ drwxr-xr-x  certifications/
       description: 'Navigate to a section',
       handler: (args) => {
         const section = args[0]
-        const sections = ['home', 'now', 'taste', 'experience', 'method', 'projects', 'skills', 'achievements', 'certifications']
+        const sections = ['home', 'now', 'taste', 'experience', 'method', 'projects', 'skills', 'achievements', 'certifications', 'analytics']
         
         if (section && sections.includes(section)) {
           document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' })
