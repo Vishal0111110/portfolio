@@ -7,6 +7,7 @@ export type NowEntry = {
 export type TasteItem = {
   name: string
   href?: string
+  artist?: string
 }
 
 export type TasteEntry = {
@@ -84,7 +85,7 @@ export const personalInfo = {
     {
       label: "music",
       items: [
-        { name: "kun faya kun", href: "https://open.spotify.com/search/Kun%20Faya%20Kun" },
+        { name: "kun faya kun", artist: "a.r. rahman · javed ali · mohit chauhan", href: "https://open.spotify.com/search/Kun%20Faya%20Kun" },
         { name: "kabira encore", href: "https://open.spotify.com/search/Kabira%20Encore" },
         { name: "nadaan parindey", href: "https://open.spotify.com/search/Nadaan%20Parindey" },
         { name: "safarnama", href: "https://open.spotify.com/search/Safarnama" },

@@ -411,11 +411,7 @@ Location: ${resumeData.location}
 
 ${resumeData.summary}
 
-Core Expertise:
-  • Algorithmic problem-solving and optimization
-  • System architecture and distributed systems
-  • High-performance computing and scalability
-  • Competitive programming and algorithm design
+I work mostly on backend systems and problem solving: algorithms for the hard parts, reliable services for the parts people depend on.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
         `
