@@ -60,25 +60,24 @@ export function useStaggerAnimation(itemCount: number, baseDelay: number = 100) 
 // Hook for parallax effect
 export function useParallax(speed: number = 0.5) {
   const ref = useRef<HTMLDivElement>(null)
-  const [offset, setOffset] = useState(0)
 
   useEffect(() => {
     let raf = 0
 
+    const updateTransform = () => {
+      raf = 0
+      if (!ref.current) return
+      ref.current.style.transform = speed
+        ? `translate3d(0, ${window.scrollY * speed * -1}px, 0)`
+        : 'none'
+    }
+
     const handleScroll = () => {
-      if (raf) cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => {
-        if (!ref.current) return
-        const rect = ref.current.getBoundingClientRect()
-        const scrolled = window.scrollY
-        const elementTop = rect.top + scrolled
-        const relativeScroll = scrolled - elementTop + window.innerHeight
-        setOffset(relativeScroll * speed)
-      })
+      if (!raf) raf = requestAnimationFrame(updateTransform)
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
-    handleScroll()
+    updateTransform()
 
     return () => {
       window.removeEventListener('scroll', handleScroll)
@@ -86,7 +85,7 @@ export function useParallax(speed: number = 0.5) {
     }
   }, [speed])
 
-  return { ref, offset }
+  return { ref }
 }
 
 // Performance-optimized throttle function

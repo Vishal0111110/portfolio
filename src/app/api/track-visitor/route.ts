@@ -21,6 +21,7 @@ interface VisitorData {
   timezone: string | null;
   isp: string | null;
   organization: string | null;
+  network_domain: string | null;
   asn: string | null;
   user_agent: string;
   referrer: string | null;
@@ -40,6 +41,7 @@ interface IPGeolocationData {
   timezone: string | null;
   isp: string | null;
   organization: string | null;
+  network_domain: string | null;
   asn: string | null;
 }
 
@@ -72,7 +74,7 @@ function getFirebaseDB() {
 // Fetch IP geolocation data
 async function getIPGeolocation(ip: string): Promise<IPGeolocationData> {
   try {
-    const fields = 'ip,success,message,city,region,country,country_code,continent,latitude,longitude,timezone.id,connection.asn,connection.org,connection.isp';
+    const fields = 'ip,success,message,city,region,country,country_code,continent,latitude,longitude,timezone.id,connection.asn,connection.org,connection.isp,connection.domain';
     const response = await fetch(`https://ipwho.is/${encodeURIComponent(ip)}?fields=${fields}`, {
       cache: 'no-store',
     });
@@ -94,12 +96,25 @@ async function getIPGeolocation(ip: string): Promise<IPGeolocationData> {
       timezone: data.timezone?.id || null,
       isp: connection.isp || null,
       organization: connection.org || null,
+      network_domain: connection.domain || null,
       asn: connection.asn ? String(connection.asn) : null,
     };
   } catch (error) {
     console.error('Error fetching IP geolocation:', error);
-    return { ip, city: null, region: null, country: null, country_code: null, continent: null, latitude: null, longitude: null, timezone: null, isp: null, organization: null, asn: null };
+    return { ip, city: null, region: null, country: null, country_code: null, continent: null, latitude: null, longitude: null, timezone: null, isp: null, organization: null, network_domain: null, asn: null };
   }
+}
+
+function estimateVpnLikelihood(isp: string | null, organization: string | null, domain: string | null) {
+  const networkLabel = [isp, organization, domain].filter(Boolean).join(' ').toLowerCase();
+  const knownVpnName = /\b(nordvpn|surfshark|expressvpn|proton ?vpn|mullvad|cyberghost|windscribe|ipvanish|private internet access)\b/i.test(networkLabel);
+  const vpnKeyword = /\b(vpn|proxy|private relay|tor exit)\b/i.test(networkLabel);
+  const hostingName = /\b(aws|amazon web services|azure|google cloud|digitalocean|hetzner|ovh|vultr|linode|leaseweb|hosting|datacenter|data center|cloud)\b/i.test(networkLabel);
+
+  if (knownVpnName) return { score: 88, basis: 'vpn provider name matched' };
+  if (vpnKeyword) return { score: 78, basis: 'vpn or proxy keyword matched' };
+  if (hostingName) return { score: 58, basis: 'hosting name matched; hosting is not proof of vpn' };
+  return { score: 18, basis: 'no direct vpn indicator found' };
 }
 
 function maskPublicIp(ip: string): string {
@@ -260,6 +275,7 @@ export async function POST(request: NextRequest) {
       timezone: geoData.timezone,
       isp: geoData.isp,
       organization: geoData.organization,
+      network_domain: geoData.network_domain,
       asn: geoData.asn,
       user_agent,
       referrer: referrer || null,
@@ -320,6 +336,8 @@ export async function POST(request: NextRequest) {
     // Send email notification
     await sendVisitorEmail(visitorData);
 
+    const vpnEstimate = estimateVpnLikelihood(visitorData.isp, visitorData.organization, visitorData.network_domain);
+
     return NextResponse.json({ 
       success: true, 
       message: 'Visitor tracked successfully',
@@ -329,7 +347,9 @@ export async function POST(request: NextRequest) {
         location: visitorData.city ? `${visitorData.city}, ${visitorData.country}` : 'Unknown',
         isp: visitorData.isp,
         organization: visitorData.organization,
+        networkDomain: visitorData.network_domain,
         asn: visitorData.asn,
+        vpnEstimate,
         timestamp: visitorData.timestamp,
       }
     });
@@ -354,7 +374,8 @@ export async function GET() {
   try {
     const snapshot = await firebaseDB.collection(PUBLIC_ANALYTICS_COLLECTION).get();
     const counters = snapshot.docs.map((doc: { data: () => Record<string, unknown> }) => doc.data());
-    const summary = counters.find((counter: any) => counter.kind === 'summary');
+    const summaryDocument = snapshot.docs.find((doc: { id: string }) => doc.id === 'summary');
+    const summary = summaryDocument?.data();
     const visibleCounters = (kind: string) => counters
       .filter((counter: any) => counter.kind === kind && Number(counter.count) >= PUBLIC_VISITOR_THRESHOLD)
       .map((counter: any) => ({ label: String(counter.label), count: Number(counter.count) }))
@@ -365,6 +386,7 @@ export async function GET() {
     return NextResponse.json({
       available: true,
       totalVisits: totalVisits >= PUBLIC_VISITOR_THRESHOLD ? totalVisits : null,
+      initializedAt: summaryDocument?.createTime?.toDate().toISOString() || null,
       countries: visibleCounters('country'),
       pages: visibleCounters('page'),
       sources: visibleCounters('source'),

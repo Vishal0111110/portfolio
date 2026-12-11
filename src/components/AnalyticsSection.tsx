@@ -11,6 +11,7 @@ interface AggregateRow {
 interface PublicAnalytics {
   available: boolean
   totalVisits: number | null
+  initializedAt: string | null
   countries: AggregateRow[]
   pages: AggregateRow[]
   sources: AggregateRow[]
@@ -19,6 +20,7 @@ interface PublicAnalytics {
 const emptyAnalytics: PublicAnalytics = {
   available: false,
   totalVisits: null,
+  initializedAt: null,
   countries: [],
   pages: [],
   sources: [],
@@ -68,6 +70,7 @@ export default function AnalyticsSection() {
       <div className="border-y border-[var(--color-medium-gray)]/70">
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--color-medium-gray)]/45 py-3">
           <div>
+            <p className="mb-1 text-[10px] tracking-[0.1em] text-[var(--color-nothing-red)]">new feature · public analytics</p>
             <p className="text-[10px] tracking-[0.1em] text-[var(--color-accent-gray)]">recorded page visits</p>
             <p className="mt-1 font-mono text-xl font-normal text-[var(--color-off-white)] tabular-nums">
               {analytics?.totalVisits ?? (analytics?.available ? 'warming up' : 'offline')}
@@ -77,6 +80,12 @@ export default function AnalyticsSection() {
             {analytics?.available ? 'small groups hidden until 5 visits' : 'aggregate storage is not configured'}
           </p>
         </div>
+
+        {analytics?.available && analytics.initializedAt ? (
+          <p className="border-b border-[var(--color-medium-gray)]/45 py-2 text-[10px] text-[var(--color-accent-gray)]">
+            aggregate tracking initialized {new Date(analytics.initializedAt).toLocaleString()}
+          </p>
+        ) : null}
 
         {analytics?.available ? (
           <div className="grid gap-x-6 sm:grid-cols-3 sm:gap-x-5">

@@ -12,6 +12,8 @@ interface VisitorNotice {
   isp: string;
   organization: string;
   asn: string;
+  vpnLikelihood: number;
+  vpnBasis: string;
   pagePath: string;
   protocol: string;
   observedAt: string;
@@ -83,6 +85,8 @@ export default function VisitorTracker({ enabled = true }: VisitorTrackerProps) 
           isp: result.data.isp || 'unavailable',
           organization: result.data.organization || 'unavailable',
           asn: result.data.asn ? `AS${result.data.asn}` : 'unavailable',
+          vpnLikelihood: result.data.vpnEstimate?.score ?? 18,
+          vpnBasis: result.data.vpnEstimate?.basis || 'no direct indicator found',
           pagePath: path,
           protocol: window.location.protocol.replace(':', ''),
           observedAt: new Date().toLocaleTimeString(),
@@ -140,8 +144,8 @@ export default function VisitorTracker({ enabled = true }: VisitorTrackerProps) 
             <dd>{notice.isp}</dd>
             <dt className="text-[var(--color-accent-gray)]">network / asn</dt>
             <dd className="break-words">{notice.organization} · {notice.asn}</dd>
-            <dt className="text-[var(--color-accent-gray)]">vpn / hosting</dt>
-            <dd>not checked on this lookup</dd>
+            <dt className="text-[var(--color-accent-gray)]">vpn-ish likelihood</dt>
+            <dd>{notice.vpnLikelihood}% · {notice.vpnBasis}</dd>
             <dt className="text-[var(--color-accent-gray)]">path / transport</dt>
             <dd className="break-all">{notice.pagePath} · {notice.protocol}</dd>
           </dl>
@@ -155,7 +159,7 @@ export default function VisitorTracker({ enabled = true }: VisitorTrackerProps) 
         </div>
       )}
       <p className="mt-3 border-t border-[var(--color-medium-gray)] pt-2 text-[10px] leading-relaxed text-[var(--color-accent-gray)]">
-        relax, i’m just a guy who builds random stuff to piss people. this site records your public ip for visitor analytics; no access to your device or files.
+        relax, i’m just a guy who builds random stuff to piss people. i’m loaded with logic, not money, so this regex is standing in for a paid threat feed. don’t cite it in court. no device or file access.
       </p>
     </aside>
   );

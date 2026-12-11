@@ -178,21 +178,13 @@ export default function Home() {
       <div 
         ref={geometricParallax.ref}
         className="fixed inset-0 nothing-geometric opacity-20"
-        style={{ 
-          zIndex: -3,
-          transform: motionAllowed ? `translateY(${geometricParallax.offset * -1}px)` : 'none',
-          willChange: motionAllowed ? 'transform' : 'auto'
-        }} 
+        style={{ zIndex: -3 }}
       />
 
       <div 
         ref={dotMatrixParallax.ref}
         className="fixed inset-0 dot-matrix opacity-25"
-        style={{ 
-          zIndex: -2,
-          transform: motionAllowed ? `translateY(${dotMatrixParallax.offset * -1}px)` : 'none',
-          willChange: motionAllowed ? 'transform' : 'auto'
-        }} 
+        style={{ zIndex: -2 }}
       />
 
       
@@ -243,10 +235,6 @@ export default function Home() {
           <div 
             ref={heroCircleParallax.ref}
             className="absolute left-1/3 top-1/3 w-24 h-24 border border-[var(--color-medium-gray)]/10 rounded-full"
-            style={{ 
-              transform: motionAllowed ? `translateY(${heroCircleParallax.offset * -1}px)` : 'none',
-              willChange: motionAllowed ? 'transform' : 'auto'
-            }}
           ></div>
 
         </div>

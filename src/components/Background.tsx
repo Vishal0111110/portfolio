@@ -16,7 +16,7 @@ const MAX_FOV = 73
 const isCompactDevice =
   typeof window !== 'undefined' &&
   (window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(max-width: 767px)').matches)
-const NUM_STARS = isCompactDevice ? 900 : 4250
+const NUM_STARS = isCompactDevice ? 600 : 1800
 const FIELD_Z_FAR = -60
 const FIELD_Z_NEAR = 20
 const FIELD_WIDTH = 200
@@ -203,6 +203,8 @@ function StarfieldTunnel({
     const colors = colorsRef.current
     const baseColors = baseColorsRef.current
     const { baseSizes } = starfield
+    const cosRot = Math.cos(rotationSpeed * dt * 0.5)
+    const sinRot = Math.sin(rotationSpeed * dt * 0.5)
 
     for (let i = 0; i < NUM_STARS; i++) {
       const i3 = i * 3
@@ -211,8 +213,6 @@ function StarfieldTunnel({
       let z = positions[i3 + 2]
 
       // Apply rotation around Z-axis for wormhole spiral effect
-      const cosRot = Math.cos(rotationSpeed * dt * 0.5)
-      const sinRot = Math.sin(rotationSpeed * dt * 0.5)
       const rotX = x * cosRot - y * sinRot
       const rotY = x * sinRot + y * cosRot
       x = rotX
@@ -340,7 +340,7 @@ export default function Background() {
       />
 
       <Canvas
-        dpr={[1, isCompactDevice ? 1 : 1.5]}
+        dpr={[1, isCompactDevice ? 1 : 1.25]}
         camera={{ position: [0, 0, CAMERA_Z], fov: BASE_FOV, near: 0.1, far: 120 }}
         gl={{
           antialias: false,
