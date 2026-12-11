@@ -118,8 +118,8 @@ export default function ContactPopup({ isOpen, onClose, contact }: ContactPopupP
               {/* Form */}
               <div className="flex-1 min-h-0 p-3 sm:p-4 md:p-5 lg:p-6 overflow-y-auto overflow-x-hidden overscroll-contain smooth-mobile-scroll max-h-[72dvh] sm:max-h-[calc(95vh-6rem)] lg:max-h-[calc(90vh-4rem)] scrollbar-thin scrollbar-thumb-[var(--color-light-gray)] scrollbar-track-transparent scrollbar-thumb-rounded-full">
                 <div className="mb-4 sm:mb-5 lg:mb-6">
-                  <h2 id="contact-title" className="font-display text-lg sm:text-xl font-normal tracking-tight text-white mb-1.5">Get in touch</h2>
-<p className="text-[var(--color-accent-gray)] text-xs sm:text-sm leading-[1.55]">Share a little context and I will get back with the best next step.</p>
+                  <h2 id="contact-title" className="font-display text-lg font-normal tracking-tight text-white mb-1.5">Get in touch</h2>
+<p className="text-[var(--color-accent-gray)] text-sm font-normal leading-[1.55]">Share a little context and I will get back with the best next step.</p>
                 </div>
                 <form ref={formRef} onSubmit={handleSubmit} className="space-y-3 sm:space-y-4 lg:space-y-5 pb-8" aria-label="Contact form">
                   {/* Personal Details */}
@@ -136,7 +136,7 @@ export default function ContactPopup({ isOpen, onClose, contact }: ContactPopupP
                           placeholder="Full Name *"
                           required
                           autoComplete="name"
-                          className="w-full bg-[var(--color-dark-gray)]/45 border border-[var(--color-medium-gray)]/80 text-[var(--color-white)] placeholder-[var(--color-accent-gray)] px-3 sm:px-3.5 py-2.5 rounded-lg focus:ring-2 focus:ring-[var(--color-white)]/70 focus:border-transparent transition-all text-xs sm:text-sm font-normal focus:outline-none"
+                          className="w-full bg-[var(--color-dark-gray)]/45 border border-[var(--color-medium-gray)]/80 text-sm font-normal text-[var(--color-white)] placeholder-[var(--color-accent-gray)] px-3 sm:px-3.5 py-2.5 rounded-lg focus:ring-2 focus:ring-[var(--color-white)]/70 focus:border-transparent transition-all focus:outline-none"
                         />
                       </div>
                       <div>
@@ -150,7 +150,7 @@ export default function ContactPopup({ isOpen, onClose, contact }: ContactPopupP
                           placeholder="Email Address *"
                           required
                           autoComplete="email"
-                          className="w-full bg-[var(--color-dark-gray)]/45 border border-[var(--color-medium-gray)]/80 text-[var(--color-white)] placeholder-[var(--color-accent-gray)] px-3 sm:px-3.5 py-2.5 rounded-lg focus:ring-2 focus:ring-[var(--color-white)]/70 focus:border-transparent transition-all text-xs sm:text-sm font-normal focus:outline-none"
+                          className="w-full bg-[var(--color-dark-gray)]/45 border border-[var(--color-medium-gray)]/80 text-sm font-normal text-[var(--color-white)] placeholder-[var(--color-accent-gray)] px-3 sm:px-3.5 py-2.5 rounded-lg focus:ring-2 focus:ring-[var(--color-white)]/70 focus:border-transparent transition-all focus:outline-none"
                         />
                       </div>
                     </div>
@@ -164,7 +164,7 @@ export default function ContactPopup({ isOpen, onClose, contact }: ContactPopupP
                           onChange={handleChange}
                           placeholder="Company/Organization"
                           autoComplete="organization"
-                          className="w-full bg-[var(--color-dark-gray)]/45 border border-[var(--color-medium-gray)]/80 text-[var(--color-white)] placeholder-[var(--color-accent-gray)] px-3 sm:px-3.5 py-2.5 rounded-lg focus:ring-2 focus:ring-[var(--color-white)]/70 focus:border-transparent transition-all text-xs sm:text-sm font-normal focus:outline-none"
+                          className="w-full bg-[var(--color-dark-gray)]/45 border border-[var(--color-medium-gray)]/80 text-sm font-normal text-[var(--color-white)] placeholder-[var(--color-accent-gray)] px-3 sm:px-3.5 py-2.5 rounded-lg focus:ring-2 focus:ring-[var(--color-white)]/70 focus:border-transparent transition-all focus:outline-none"
                         />
                       </div>
                       <div>
@@ -176,7 +176,7 @@ export default function ContactPopup({ isOpen, onClose, contact }: ContactPopupP
                           onChange={handleChange}
                           placeholder="LinkedIn/Website"
                           autoComplete="url"
-                          className="w-full bg-[var(--color-dark-gray)]/45 border border-[var(--color-medium-gray)]/80 text-[var(--color-white)] placeholder-[var(--color-accent-gray)] px-3 sm:px-3.5 py-2.5 rounded-lg focus:ring-2 focus:ring-[var(--color-white)]/70 focus:border-transparent transition-all text-xs sm:text-sm font-normal focus:outline-none"
+                          className="w-full bg-[var(--color-dark-gray)]/45 border border-[var(--color-medium-gray)]/80 text-sm font-normal text-[var(--color-white)] placeholder-[var(--color-accent-gray)] px-3 sm:px-3.5 py-2.5 rounded-lg focus:ring-2 focus:ring-[var(--color-white)]/70 focus:border-transparent transition-all focus:outline-none"
                         />
                       </div>
                     </div>

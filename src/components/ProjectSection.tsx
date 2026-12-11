@@ -27,7 +27,7 @@ export default function ProjectSection({ projects, showAll = false, onToggle }: 
                 {String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
               </span>
               <div className="flex flex-col gap-2 mb-3 pr-14">
-                <h3 className="text-base sm:text-lg font-normal tracking-tight leading-tight text-white">
+                <h3 className="text-base font-normal tracking-tight leading-tight text-white">
                   <a
                     href={project.link}
                     target="_blank"
@@ -44,9 +44,9 @@ export default function ProjectSection({ projects, showAll = false, onToggle }: 
                   {project.outcome}
                 </p>
               ) : null}
-              <ul className="space-y-2 text-gray-300 mb-4">
+              <ul className="space-y-2 text-sm font-normal text-gray-300 mb-4">
                 {project.description.map((item, idx) => (
-                  <li key={idx} className="flex items-start text-sm leading-[1.5]">
+                  <li key={idx} className="flex items-start text-sm font-normal leading-[1.55]">
                     <span className="text-[var(--color-accent-gray)] mr-2.5 mt-1.5 flex-shrink-0">•</span>
                     <span>{item}</span>
                   </li>

@@ -24,12 +24,12 @@ export default function NowSection({ entries }: { entries: NowEntry[] }) {
                 href={entry.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs sm:text-sm text-[var(--color-off-white)] leading-[1.5] hover:text-[var(--color-nothing-red)] transition-colors"
+                className="text-sm font-normal text-[var(--color-off-white)] leading-[1.5] hover:text-[var(--color-nothing-red)] transition-colors"
               >
                 {entry.text} <span aria-hidden="true">↗</span>
               </a>
             ) : (
-              <p className="text-xs sm:text-sm text-[var(--color-off-white)] leading-[1.5]">
+              <p className="text-sm font-normal text-[var(--color-off-white)] leading-[1.5]">
                 {entry.text}
               </p>
             )}

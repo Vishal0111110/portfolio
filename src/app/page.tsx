@@ -262,7 +262,7 @@ export default function Home() {
 
             <h1 
 
-              className="font-display text-[2.25rem] sm:text-[2.75rem] md:text-[3.25rem] lg:text-[4rem] font-normal tracking-[0em] text-white cursor-default leading-[1.08]"
+              className="font-display text-[2rem] sm:text-[2.5rem] md:text-[3rem] lg:text-[3.5rem] font-normal tracking-[0em] text-white cursor-default leading-[1.08]"
 
               onMouseEnter={(e) => {
 
@@ -290,7 +290,7 @@ export default function Home() {
 
           <div className="animate-in slide-in-from-left-8 duration-1000 delay-700 mb-10">
 
-            <p className="text-sm text-[var(--color-accent-gray)] tracking-[0.01em] max-w-xl mx-auto leading-[1.55]">
+            <p className="text-sm text-[var(--color-accent-gray)] font-normal tracking-[0.01em] max-w-xl mx-auto leading-[1.55]">
 
               {resumeData.tagline}
 
@@ -304,7 +304,7 @@ export default function Home() {
 
             <p className="text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[var(--color-nothing-red)] mb-2">{resumeData.metaphorCue.label}</p>
 
-            <p className="text-xs sm:text-sm text-[var(--color-accent-gray)] leading-[1.6] font-normal">{resumeData.metaphorCue.line}</p>
+            <p className="text-sm text-[var(--color-accent-gray)] leading-[1.6] font-normal">{resumeData.metaphorCue.line}</p>
 
           </div>
 
@@ -314,7 +314,7 @@ export default function Home() {
 
           <div className="animate-in slide-in-from-right-8 duration-1000 delay-900 mb-10">
 
-            <p className="text-sm sm:text-base text-[var(--color-off-white)] leading-[1.65] max-w-2xl mx-auto text-center font-normal">
+            <p className="text-sm text-[var(--color-off-white)] leading-[1.65] max-w-2xl mx-auto text-center font-normal">
 
               {resumeData.summary}
 

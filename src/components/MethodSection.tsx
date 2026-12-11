@@ -16,7 +16,7 @@ export default function MethodSection({ method }: { method: Method }) {
     >
       <TiltCard className={`glass-mono rounded-xl p-4 sm:p-5 space-y-4 ${CARD_HOVER}`}>
         {method.paragraphs.map((paragraph, i) => (
-          <p key={i} className="text-sm sm:text-[15px] text-[var(--color-off-white)] leading-[1.58] font-normal tracking-[0.003em]">
+          <p key={i} className="text-sm text-[var(--color-off-white)] leading-[1.58] font-normal tracking-[0.003em]">
             {paragraph}
           </p>
         ))}

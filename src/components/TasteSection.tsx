@@ -53,12 +53,12 @@ export default function TasteSection({ entries, onRecommend }: { entries: TasteE
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="border border-[var(--color-medium-gray)]/65 px-2 py-1 text-[11px] leading-tight text-[var(--color-off-white)] hover:border-[var(--color-nothing-red)]/70 hover:text-[var(--color-nothing-red)] transition-colors"
+                      className="border border-[var(--color-medium-gray)]/65 px-2 py-1 text-xs font-normal leading-tight text-[var(--color-off-white)] hover:border-[var(--color-nothing-red)]/70 hover:text-[var(--color-nothing-red)] transition-colors"
                     >
                       {item.name} ↗
                     </a>
                   ) : (
-                    <span key={item.name} className="border border-[var(--color-medium-gray)]/65 px-2 py-1 text-[11px] leading-tight text-[var(--color-off-white)]">
+                    <span key={item.name} className="border border-[var(--color-medium-gray)]/65 px-2 py-1 text-xs font-normal leading-tight text-[var(--color-off-white)]">
                       {item.name}
                     </span>
                   )
