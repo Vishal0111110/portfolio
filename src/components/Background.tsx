@@ -13,7 +13,10 @@ const CAMERA_Z = 12
 const BASE_FOV = 70
 const MAX_FOV = 78
 
-const NUM_STARS = 4250
+const isCompactDevice =
+  typeof window !== 'undefined' &&
+  (window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(max-width: 767px)').matches)
+const NUM_STARS = isCompactDevice ? 1400 : 4250
 const FIELD_Z_FAR = -60
 const FIELD_Z_NEAR = 20
 const FIELD_WIDTH = 200
@@ -345,6 +348,7 @@ export default function Background() {
       />
 
       <Canvas
+        dpr={[1, isCompactDevice ? 1 : 1.5]}
         camera={{ position: [0, 0, CAMERA_Z], fov: BASE_FOV, near: 0.1, far: 120 }}
         gl={{
           antialias: false,

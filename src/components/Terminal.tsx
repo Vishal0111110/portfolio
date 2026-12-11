@@ -264,9 +264,9 @@ export default function Terminal({ isOpen: externalIsOpen, onToggle }: TerminalP
       setOutput([
         asciiArt,
         '',
-        'hello, vishal’s terminal is awake.',
-        'run "help" if you need a map. run "about" if you want the short version.',
-        'if you made it this far, say hi — or run "cpfact" for nerd trivia.',
+        'hello. you found the terminal, so apparently you’re still here.',
+        'run "help" for a map, or "about" for the slightly less verbose excuse to stay on this page.',
+        'made it this far? get a life instead of stalking my profile. or run "cpfact"; either works.',
         '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'
       ])
     }
@@ -367,7 +367,7 @@ Available Commands:
     },
     about: {
       name: 'about',
-      description: 'Display information about Vishal',
+      description: 'Display the human-readable info dump',
       handler: () => {
         return `
 ┌─────────────────────────────────────────────────────────────────┐

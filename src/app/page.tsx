@@ -220,7 +220,7 @@ export default function Home() {
 
       {/* Header/Hero - Nothing OS Inspired */}
 
-      <header id="home" role="banner" className="relative z-10 flex flex-col items-center justify-center min-h-screen pt-16 px-4 text-center overflow-hidden">
+      <header id="home" role="banner" className="relative z-10 flex flex-col items-center justify-center min-h-[100svh] pt-16 pb-12 px-4 text-center overflow-hidden">
 
         {/* Nothing OS Signature Red Accent Elements - Desktop Only */}
         {/* Red dot - signature Nothing OS branding element (top-left) - Hidden on mobile */}
@@ -241,7 +241,6 @@ export default function Home() {
             ref={heroCircleParallax.ref}
             className="absolute left-1/3 top-1/3 w-24 h-24 border border-[var(--color-medium-gray)]/10 rounded-full"
             style={{ 
-              animation: 'float 8s ease-in-out infinite',
               transform: motionAllowed ? `translateY(${heroCircleParallax.offset * -1}px)` : 'none',
               willChange: motionAllowed ? 'transform' : 'auto'
             }}
@@ -261,7 +260,7 @@ export default function Home() {
 
             <h1 
 
-              className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal tracking-[0.02em] text-white cursor-default"
+              className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal tracking-[0em] text-white cursor-default leading-[1.08]"
 
               onMouseEnter={(e) => {
 
@@ -313,7 +312,7 @@ export default function Home() {
 
           <div className="animate-in slide-in-from-right-8 duration-1000 delay-900 mb-10">
 
-            <p className="text-base text-[var(--color-off-white)] leading-[1.65] max-w-2xl mx-auto text-center font-light">
+            <p className="text-sm sm:text-base text-[var(--color-off-white)] leading-[1.65] max-w-2xl mx-auto text-center font-light">
 
               {resumeData.summary}
 

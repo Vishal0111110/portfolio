@@ -421,6 +421,31 @@ button {
   }
 }
 
+@media (max-width: 767px), (pointer: coarse) {
+  .glass-mono,
+  .glass-mono-luxe,
+  .glass-ultra,
+  nav[class*="backdrop-blur"] {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .animate-bounce,
+  .animate-pulse,
+  .animate-pulse-slow {
+    animation: none;
+  }
+
+  .stagger-1,
+  .stagger-2,
+  .stagger-3,
+  .stagger-4,
+  .stagger-5,
+  .stagger-6 {
+    transition-delay: 0s;
+  }
+}
+
 /* PWA install prompt styling */
 #install-prompt {
   position: fixed;

@@ -8,7 +8,7 @@ export const personalInfo = {
   },
   /** One-line stance under the name — specific beats generic labels */
   tagline: "currently building things at hsbc · previously interned at hsbc and providence",
-  summary: "hello people, i’m vishal. codeforces expert (1734) · codechef 5★ (2029). into problem solving, backend engineering, and figuring out why a system is slow. if you’ve made it this far, get a like :)",
+  summary: "hello people, i’m vishal. codeforces expert (1734) · codechef 5★ (2029). into problem solving and backend engineering. if you’ve made it this far, get a life instead of stalking my profile :) ",
   /** Locked spine for copy + layout decisions (“broadcast / signal”) */
   metaphorCue: {
     label: "current process",
