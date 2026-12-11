@@ -74,9 +74,9 @@ const SKILL_TIER_KEYS = ['dailyDrivers', 'comfortable', 'exploring'] as const
 const UNIFIED_CARD_CLASS = 'glass-mono rounded-xl border border-[var(--color-medium-gray)]/60 p-4 sm:p-5'
 const UNIFIED_CARD_INTERACTIVE_CLASS = `${UNIFIED_CARD_CLASS} ${CARD_HOVER} touch-manipulation mobile-card relative overflow-hidden`
 const SECTION_LABEL_CLASS = 'text-[10px] sm:text-xs uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[var(--color-accent-gray)] mb-2'
-const SECTION_HEADING_CLASS = 'font-display text-2xl sm:text-3xl font-normal tracking-tight text-white mb-4'
-const CARD_TITLE_CLASS = 'text-sm sm:text-base font-medium tracking-[0.005em] sm:tracking-[0.01em] text-[var(--color-off-white)]'
-const CARD_SUBTEXT_CLASS = 'text-xs sm:text-sm text-[var(--color-accent-gray)] leading-[1.55]'
+const SECTION_HEADING_CLASS = 'font-display text-xl sm:text-2xl font-normal tracking-tight text-white mb-4'
+const CARD_TITLE_CLASS = 'text-sm font-normal tracking-[0.005em] text-[var(--color-off-white)]'
+const CARD_SUBTEXT_CLASS = 'text-sm font-normal text-[var(--color-accent-gray)] leading-[1.55]'
 
 export default function Home() {
 
@@ -467,7 +467,7 @@ export default function Home() {
 
           <div>
 
-            <h2 id="skills-heading" className="font-display text-2xl sm:text-3xl font-normal tracking-tight text-white mb-4 sm:mb-8">Technical Skills</h2>
+            <h2 id="skills-heading" className="font-display text-xl sm:text-2xl font-normal tracking-tight text-white mb-4 sm:mb-8">Technical Skills</h2>
 
             <div className="space-y-4 sm:space-y-8">
 
@@ -540,9 +540,9 @@ export default function Home() {
 
                   <p className={`${CARD_SUBTEXT_CLASS} mb-1`}>{resumeData.education.degree}</p>
 
-                  <p className="text-xs sm:text-sm leading-relaxed text-[var(--color-accent-gray)]/90">CGPA: {resumeData.education.gpa} • {resumeData.education.period}</p>
+                  <p className="text-sm font-normal leading-relaxed text-[var(--color-accent-gray)]/90">CGPA: {resumeData.education.gpa} • {resumeData.education.period}</p>
 
-                  <p className="text-xs sm:text-sm text-[var(--color-accent-gray)]/80">{resumeData.education.location}</p>
+                  <p className="text-sm font-normal text-[var(--color-accent-gray)]/80">{resumeData.education.location}</p>
                 </a>
               </TiltCard>
 
@@ -559,7 +559,7 @@ export default function Home() {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className={SECTION_LABEL_CLASS}>Problems Solved</p>
-                    <p className="font-display text-2xl sm:text-3xl tracking-tight text-white">{resumeData.cpStats?.totalSolved || 2500}+</p>
+                    <p className="font-display text-xl sm:text-2xl font-normal tracking-tight text-white">{resumeData.cpStats?.totalSolved || 2500}+</p>
                   </div>
                 </div>
               </TiltCard>
@@ -611,7 +611,7 @@ export default function Home() {
 
       <section id="achievements" aria-labelledby="achievements-heading" className="relative z-10 px-4 py-14 sm:py-16 max-w-4xl mx-auto">
 
-        <h2 id="achievements-heading" className="font-display text-2xl sm:text-3xl font-normal tracking-tight text-white mb-6 sm:mb-8 text-center">Achievements</h2>
+        <h2 id="achievements-heading" className="font-display text-xl sm:text-2xl font-normal tracking-tight text-white mb-6 sm:mb-8 text-center">Achievements</h2>
 
         <div className="relative space-y-6 sm:space-y-8">
 
@@ -637,7 +637,7 @@ export default function Home() {
 
                   <a href={achievement.url} target="_blank" rel="noopener noreferrer" className="block w-full h-full">
 
-                    <span className="text-sm sm:text-base text-[var(--color-off-white)] leading-[1.6] tracking-[0.005em] sm:tracking-[0.01em]">{achievement.text}</span>
+                    <span className="text-sm font-normal text-[var(--color-off-white)] leading-[1.6]">{achievement.text}</span>
 
                     {achievement.date ? (
 
@@ -653,7 +653,7 @@ export default function Home() {
 
                 <TiltCard className={`ml-2.5 sm:ml-4 flex-1 ${UNIFIED_CARD_CLASS} sm:p-6 animate-slide-up stagger-${Math.min(index + 1, 6)} is-visible`}>
 
-                  <span className="text-sm sm:text-base text-[var(--color-off-white)] leading-[1.6] tracking-[0.005em] sm:tracking-[0.01em]">{achievement.text}</span>
+                  <span className="text-sm font-normal text-[var(--color-off-white)] leading-[1.6]">{achievement.text}</span>
 
                   {achievement.date ? (
 
@@ -688,7 +688,7 @@ export default function Home() {
 
       <section id="certifications" aria-labelledby="certifications-heading" className="relative z-10 px-4 py-14 sm:py-16 max-w-4xl mx-auto pb-24 sm:pb-32">
 
-        <h2 id="certifications-heading" className="font-display text-2xl sm:text-3xl font-normal tracking-tight text-white mb-6 sm:mb-8 text-center">Certifications</h2>
+        <h2 id="certifications-heading" className="font-display text-xl sm:text-2xl font-normal tracking-tight text-white mb-6 sm:mb-8 text-center">Certifications</h2>
 
         <div className="relative space-y-6 sm:space-y-8">
 
@@ -714,7 +714,7 @@ export default function Home() {
 
                   <a href={cert.url} target="_blank" rel="noopener noreferrer" className="block w-full h-full">
 
-                    <span className="text-sm sm:text-base text-[var(--color-off-white)] leading-[1.6] tracking-[0.005em] sm:tracking-[0.01em]">{cert.text}</span>
+                    <span className="text-sm font-normal text-[var(--color-off-white)] leading-[1.6]">{cert.text}</span>
 
                     <p className={`mt-3 ${CARD_SUBTEXT_CLASS}`}>
 
@@ -732,7 +732,7 @@ export default function Home() {
 
                 <TiltCard className={`ml-2.5 sm:ml-4 flex-1 ${UNIFIED_CARD_CLASS} sm:p-6 animate-slide-up stagger-${Math.min(index + 1, 6)} is-visible`}>
 
-                  <span className="text-sm sm:text-base text-[var(--color-off-white)] leading-[1.6] tracking-[0.005em] sm:tracking-[0.01em]">{cert.text}</span>
+                  <span className="text-sm font-normal text-[var(--color-off-white)] leading-[1.6]">{cert.text}</span>
 
                   <p className={`mt-3 ${CARD_SUBTEXT_CLASS}`}>
 
