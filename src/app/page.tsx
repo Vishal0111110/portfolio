@@ -466,12 +466,12 @@ export default function Home() {
 
                 const dotColor =
 
-                  tierIndex === 0 ? 'bg-[var(--color-white)]' : tierIndex === 1 ? 'bg-[var(--color-accent-gray)]' : 'bg-[var(--color-light-gray)]'
+                  tierIndex === 0 ? 'bg-[var(--color-nothing-red)]' : tierIndex === 1 ? 'bg-[var(--color-nothing-red)]/75' : 'bg-[var(--color-nothing-red)]/50'
 
 
                 return (
 
-                  <TiltCard key={key} className={`${UNIFIED_CARD_CLASS} sm:p-6 animate-slide-up stagger-${Math.min(tierIndex + 1, 6)} is-visible`}>
+                  <TiltCard key={key} className={`${UNIFIED_CARD_CLASS} border-l-2 border-l-[var(--color-nothing-red)]/55 sm:p-6 animate-slide-up stagger-${Math.min(tierIndex + 1, 6)} is-visible`}>
 
                     <h3 className={`${CARD_TITLE_CLASS} mb-1 flex items-center gap-2`}>
 
@@ -487,7 +487,7 @@ export default function Home() {
 
                       {tier.items.map((item) => (
 
-                        <TiltCard key={item} className="text-xs inline-block px-2 py-1.5 sm:px-2.5 rounded-lg bg-[var(--color-dark-gray)]/70 border border-[var(--color-medium-gray)]/60 text-[var(--color-off-white)] tracking-[0.01em] max-w-max mr-2 mb-2">
+                        <TiltCard key={item} className="text-xs inline-block px-2 py-1.5 sm:px-2.5 rounded-lg bg-[var(--color-dark-gray)]/70 border border-[var(--color-nothing-red)]/25 text-[var(--color-off-white)] tracking-[0.01em] max-w-max mr-2 mb-2">
 
                           {item}
 
@@ -610,11 +610,11 @@ export default function Home() {
 
               <div className="flex flex-col items-center">
 
-                <span className="w-8 h-8 bg-[var(--color-dark-gray)] border border-[var(--color-medium-gray)] rounded-full flex items-center justify-center text-[var(--color-off-white)] text-xs font-normal z-10">{index + 1}</span>
+                <span className="w-8 h-8 bg-[var(--color-dark-gray)] border border-[var(--color-nothing-red)]/55 rounded-full flex items-center justify-center text-[var(--color-nothing-red)] text-xs font-normal z-10">{index + 1}</span>
 
                 {index < (showAllAchievements ? resumeData.achievements.length - 1 : Math.min(3, resumeData.achievements.length - 1)) && (
 
-                  <div className="w-0.5 bg-[var(--color-medium-gray)]/80 h-full mt-4"></div>
+                  <div className="w-0.5 bg-[var(--color-nothing-red)]/35 h-full mt-4"></div>
 
                 )}
 
@@ -622,7 +622,7 @@ export default function Home() {
 
                 {achievement.url ? (
 
-                <TiltCard className={`ml-2.5 sm:ml-4 flex-1 ${UNIFIED_CARD_INTERACTIVE_CLASS} block sm:p-6 animate-slide-up stagger-${Math.min(index + 1, 6)} is-visible`}>
+                <TiltCard className={`ml-2.5 sm:ml-4 flex-1 ${UNIFIED_CARD_INTERACTIVE_CLASS} border-l-2 border-l-[var(--color-nothing-red)]/55 block sm:p-6 animate-slide-up stagger-${Math.min(index + 1, 6)} is-visible`}>
 
                   <a href={achievement.url} target="_blank" rel="noopener noreferrer" className="block w-full h-full">
 
@@ -687,11 +687,11 @@ export default function Home() {
 
               <div className="flex flex-col items-center">
 
-                <span className="w-8 h-8 bg-[var(--color-dark-gray)] border border-[var(--color-medium-gray)] rounded-full flex items-center justify-center text-[var(--color-off-white)] text-xs font-normal z-10">{index + 1}</span>
+                <span className="w-8 h-8 bg-[var(--color-dark-gray)] border border-[var(--color-nothing-red)]/55 rounded-full flex items-center justify-center text-[var(--color-nothing-red)] text-xs font-normal z-10">{index + 1}</span>
 
                 {index < resumeData.certifications.length - 1 && (
 
-                  <div className="w-0.5 bg-[var(--color-medium-gray)]/80 h-full mt-4"></div>
+                  <div className="w-0.5 bg-[var(--color-nothing-red)]/35 h-full mt-4"></div>
 
                 )}
 
@@ -699,7 +699,7 @@ export default function Home() {
 
               {cert.url ? (
 
-                <TiltCard className={`ml-2.5 sm:ml-4 flex-1 ${UNIFIED_CARD_INTERACTIVE_CLASS} block sm:p-6 animate-slide-up stagger-${Math.min(index + 1, 6)} is-visible`}>
+                <TiltCard className={`ml-2.5 sm:ml-4 flex-1 ${UNIFIED_CARD_INTERACTIVE_CLASS} border-l-2 border-l-[var(--color-nothing-red)]/55 block sm:p-6 animate-slide-up stagger-${Math.min(index + 1, 6)} is-visible`}>
 
                   <a href={cert.url} target="_blank" rel="noopener noreferrer" className="block w-full h-full">
 

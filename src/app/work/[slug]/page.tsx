@@ -46,18 +46,18 @@ export default function CaseStudyPage({ params }: Props) {
       <header className="border-b border-[var(--color-medium-gray)]/70">
         <div className="max-w-3xl mx-auto px-4 py-8 sm:py-12 safe-area-left safe-area-right">
           <p className="text-[10px] uppercase tracking-[0.14em] text-[var(--color-nothing-red)] mb-3">Case study</p>
-          <h1 className="font-display text-xl sm:text-2xl font-normal text-white tracking-tight mb-3">{project.name}</h1>
-          <p className="text-sm text-[var(--color-accent-gray)] leading-[1.6] font-normal">{caseStudy.headline}</p>
+          <h1 className="font-display text-xl sm:text-2xl font-normal text-[var(--color-nothing-red)] tracking-tight mb-3">{project.name}</h1>
+          <p className="text-sm text-[var(--color-nothing-red)] leading-[1.6] font-normal">{caseStudy.headline}</p>
           <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2">
             <a
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs uppercase tracking-[0.12em] text-[var(--color-white)] hover:text-[var(--color-nothing-red)] transition-colors"
+              className="text-xs uppercase tracking-[0.12em] text-[var(--color-nothing-red)] hover:text-[var(--color-white)] transition-colors"
             >
               Repository →
             </a>
-            <Link href="/#projects" className="text-xs uppercase tracking-[0.12em] text-[var(--color-nothing-red)] hover:text-white transition-colors">
+            <Link href="/#projects" className="text-xs uppercase tracking-[0.12em] text-[var(--color-nothing-red)] hover:text-[var(--color-white)] transition-colors">
               ← Back to projects
             </Link>
           </div>
@@ -66,9 +66,9 @@ export default function CaseStudyPage({ params }: Props) {
 
       <main className="max-w-3xl mx-auto px-4 py-10 sm:py-14 space-y-5 sm:space-y-6 safe-area-left safe-area-right">
         {fields.map(({ key, label }) => (
-          <TiltCard key={key} className="glass-mono rounded-xl border border-[var(--color-medium-gray)]/60 p-4 sm:p-5">
+          <TiltCard key={key} className="glass-mono rounded-xl border border-[var(--color-nothing-red)]/30 p-4 sm:p-5 border-l-2 border-l-[var(--color-nothing-red)]">
             <section aria-labelledby={`cs-${key}`}>
-              <h2 id={`cs-${key}`} className="font-display text-base text-white mb-2 font-normal tracking-tight">
+              <h2 id={`cs-${key}`} className="font-display text-base text-[var(--color-nothing-red)] mb-2 font-normal tracking-tight">
                 {label}
               </h2>
               <p className="text-[var(--color-off-white)] leading-[1.6] text-sm font-normal">{caseStudy[key]}</p>
