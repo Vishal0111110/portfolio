@@ -447,7 +447,7 @@ export default function Home() {
 
       <NowSection entries={resumeData.now} />
 
-      <TasteSection entries={resumeData.taste} />
+      <TasteSection entries={resumeData.taste} onRecommend={() => setIsPopupOpen(true)} />
 
       <ExperienceSection experience={resumeData.experience} />
 

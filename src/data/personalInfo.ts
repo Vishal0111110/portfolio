@@ -25,11 +25,11 @@ export const personalInfo = {
   },
   /** One-line stance under the name — specific beats generic labels */
   tagline: "currently building things at hsbc · previously interned at hsbc and providence",
-  summary: "hello people, i’m vishal. codeforces expert (1734) · codechef 5★ (2029). into problem solving and backend engineering. if you’ve made it this far, get a life instead of stalking my profile :) ",
+  summary: "hello people, i’m vishal. codeforces expert (1734). codechef 5★ (2029). into problem solving and backend engineering. if you’ve made it this far, get a life instead of stalking my profile :) ",
   now: [
     {
       label: "cp",
-      text: "project euler + cp grind. goal: candidate master before my birthday."
+      text: "project euler + codeforces gym. trying to hit candidate master before my birthday."
     },
     {
       label: "reading",
@@ -86,7 +86,7 @@ export const personalInfo = {
       label: "music",
       items: [
         { name: "kun faya kun", artist: "a.r. rahman · javed ali · mohit chauhan", href: "https://open.spotify.com/search/Kun%20Faya%20Kun" },
-        { name: "kabira encore", href: "https://open.spotify.com/search/Kabira%20Encore" },
+        { name: "kabira encore", artist: "arijit singh · harshdeep kaur", href: "https://open.spotify.com/search/Kabira%20Encore" },
         { name: "nadaan parindey", href: "https://open.spotify.com/search/Nadaan%20Parindey" },
         { name: "safarnama", href: "https://open.spotify.com/search/Safarnama" },
         { name: "the night we met", href: "https://open.spotify.com/search/The%20Night%20We%20Met" },

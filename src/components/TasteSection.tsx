@@ -1,9 +1,8 @@
 import ChapterSection from '@/components/ChapterSection'
 import type { TasteEntry } from '@/data'
-import { personalInfo } from '@/data/personalInfo'
 
-export default function TasteSection({ entries }: { entries: TasteEntry[] }) {
-  const featuredTrack = entries.find((entry) => entry.label === 'music')?.items[0]
+export default function TasteSection({ entries, onRecommend }: { entries: TasteEntry[]; onRecommend: () => void }) {
+  const featuredTrack = entries.find((entry) => entry.label === 'music')?.items.find((item) => item.name === 'kabira encore')
 
   return (
     <ChapterSection
@@ -70,12 +69,13 @@ export default function TasteSection({ entries }: { entries: TasteEntry[] }) {
         ))}
       </div>
       <div className="mt-3 border-t border-[var(--color-medium-gray)]/60 pt-3">
-        <a
-          href={`mailto:${personalInfo.contact.email}?subject=you%20might%20like%20this&body=thought%20you%20might%20like%20this%3A%20`}
+        <button
+          type="button"
+          onClick={onRecommend}
           className="inline-flex items-center gap-2 text-xs text-[var(--color-accent-gray)] transition-colors hover:text-[var(--color-off-white)]"
         >
-          got a good recommendation? send it over <span aria-hidden="true">↗</span>
-        </a>
+          got a good recommendation? tell me <span aria-hidden="true">↗</span>
+        </button>
       </div>
     </ChapterSection>
   )
