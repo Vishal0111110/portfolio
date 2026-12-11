@@ -16,7 +16,7 @@ const MAX_FOV = 73
 const isCompactDevice =
   typeof window !== 'undefined' &&
   (window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(max-width: 767px)').matches)
-const NUM_STARS = isCompactDevice ? 1400 : 4250
+const NUM_STARS = isCompactDevice ? 900 : 4250
 const FIELD_Z_FAR = -60
 const FIELD_Z_NEAR = 20
 const FIELD_WIDTH = 200
@@ -190,9 +190,10 @@ function StarfieldTunnel({
     const dt = Math.min(delta, 0.04)
     const { warpSpeed, direction } = scrollVelocity.current
     // Warp drive: stars flow based on scroll direction - toward viewer when scrolling down, away when scrolling up
-    const travelSpeed = (IDLE_DRIFT + warpSpeed * MAX_WARP_SPEED) * direction
+    const compactMotionScale = isCompactDevice ? 0.35 : 1
+    const travelSpeed = (IDLE_DRIFT + warpSpeed * MAX_WARP_SPEED) * direction * compactMotionScale
     const radialDrift = warpSpeed * 0.03
-    const rotationSpeed = 0.035 + warpSpeed * 0.32
+    const rotationSpeed = (0.035 + warpSpeed * 0.32) * (isCompactDevice ? 0.35 : 1)
 
     // Add wormhole rotation effect
     rotationRef.current += rotationSpeed * dt * direction

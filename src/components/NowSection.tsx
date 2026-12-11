@@ -9,7 +9,7 @@ export default function NowSection({ entries }: { entries: NowEntry[] }) {
       titleId="now-heading"
       eyebrow="this week"
       title="right now"
-      blurb="plans, in-progress work, and one optimistic market thesis."
+      blurb="current work, reading, and builds."
     >
       <div className="grid gap-3 sm:gap-4">
         {entries.map((entry, index) => (
@@ -25,9 +25,20 @@ export default function NowSection({ entries }: { entries: NowEntry[] }) {
                 {String(index + 1).padStart(2, '0')}
               </span>
             </div>
-            <p className="mt-2 text-sm sm:text-base text-[var(--color-off-white)] leading-[1.65]">
-              {entry.text}
-            </p>
+            {entry.href ? (
+              <a
+                href={entry.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 block text-sm text-[var(--color-off-white)] leading-[1.65] hover:text-[var(--color-nothing-red)] transition-colors"
+              >
+                {entry.text} <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              <p className="mt-2 text-sm text-[var(--color-off-white)] leading-[1.65]">
+                {entry.text}
+              </p>
+            )}
           </article>
         ))}
       </div>

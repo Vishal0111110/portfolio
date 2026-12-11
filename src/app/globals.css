@@ -430,12 +430,6 @@ button {
     -webkit-backdrop-filter: none;
   }
 
-  .animate-bounce,
-  .animate-pulse,
-  .animate-pulse-slow {
-    animation: none;
-  }
-
   .stagger-1,
   .stagger-2,
   .stagger-3,

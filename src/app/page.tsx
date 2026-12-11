@@ -444,13 +444,13 @@ export default function Home() {
       {/* Main Content */}
       <main id="main-content" role="main">
 
+      <NowSection entries={resumeData.now} />
+
       <ExperienceSection experience={resumeData.experience} />
 
       <MethodSection method={resumeData.method} />
 
       <ProjectSection projects={resumeData.projects} showAll={showAllProjects} onToggle={() => setShowAllProjects(!showAllProjects)} />
-
-      <NowSection entries={resumeData.now} />
 
 
 

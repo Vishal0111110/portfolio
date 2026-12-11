@@ -1,6 +1,7 @@
 export type NowEntry = {
   label: string
   text: string
+  href?: string
 }
 
 export const personalInfo = {
@@ -16,16 +17,21 @@ export const personalInfo = {
   summary: "hello people, i’m vishal. codeforces expert (1734) · codechef 5★ (2029). into problem solving and backend engineering. if you’ve made it this far, get a life instead of stalking my profile :) ",
   now: [
     {
-      label: "problem solving",
-      text: "getting back to the cp grind, clearing project euler problems, and becoming candidate master before my birthday. ambitious, but the deadline has entered the chat."
+      label: "cp",
+      text: "back on the grind. project euler, deeper problem solving, and candidate master before my birthday."
     },
     {
-      label: "currently reading",
-      text: "frank herbert’s dune. preparation for dune 3 is already underway, mainly so i can point out every plot detail the movie got confidently wrong."
+      label: "reading",
+      text: "dune by frank herbert. needed context before dune 3 becomes an argument."
     },
     {
-      label: "weekend build queue",
-      text: "two things: something close to haproxy, which may be aggressively optimistic, and backtesting us market strategies on the engine i built for the day the bubble finally gets humbled."
+      label: "reading",
+      text: "designing data-intensive applications by martin kleppmann.",
+      href: "https://www.google.com/search?kgmid=%2Fg%2F11b7q92jq_&q=designing+data-intensive+applications+martin+kleppmann"
+    },
+    {
+      label: "building",
+      text: "a haproxy-like side project and backtests for us-market strategies on my trading engine."
     }
   ] satisfies NowEntry[],
   /** Locked spine for copy + layout decisions (“broadcast / signal”) */
