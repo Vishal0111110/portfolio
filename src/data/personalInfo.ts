@@ -28,11 +28,11 @@ export const personalInfo = {
   now: [
     {
       label: "cp",
-      text: "project euler, cp practice, and candidate master before my birthday."
+      text: "project euler + cp grind. goal: candidate master before my birthday."
     },
     {
       label: "reading",
-      text: "dune by frank herbert. working on the context before dune 3 starts arguments."
+      text: "frank herbert’s dune. preparing to nitpick dune 3."
     },
     {
       label: "reading",
@@ -41,7 +41,7 @@ export const personalInfo = {
     },
     {
       label: "building",
-      text: "a haproxy-like project and us market strategy backtests on my trading engine."
+      text: "a haproxy-inspired proxy + us-market backtests on my trading engine."
     }
   ] satisfies NowEntry[],
   taste: [
