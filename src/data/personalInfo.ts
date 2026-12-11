@@ -24,7 +24,7 @@ export const personalInfo = {
     codeforces: "ArminArlert69"
   },
   /** One-line stance under the name — specific beats generic labels */
-  tagline: "currently building things at hsbc · previously interned at hsbc and providence",
+  tagline: "currently building stuff at hsbc · previously interned at hsbc and providence",
   summary: "hello people, i’m vishal. codeforces expert (1734). codechef 5★ (2029). into problem solving and backend engineering. if you’ve made it this far, get a life instead of stalking me:) ",
   now: [
     {
