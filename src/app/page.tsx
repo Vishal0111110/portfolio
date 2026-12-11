@@ -456,7 +456,6 @@ export default function Home() {
 
           <div>
 
-            <p className="text-[10px] sm:text-xs uppercase tracking-[0.12em] text-[var(--color-nothing-red)] mb-2">Stack</p>
         <h2 id="skills-heading" className="font-display text-xl sm:text-2xl font-normal tracking-tight text-white mb-4 sm:mb-8">Technical Skills</h2>
 
             <div className="space-y-4 sm:space-y-8">
@@ -601,7 +600,6 @@ export default function Home() {
 
       <section id="achievements" aria-labelledby="achievements-heading" className="relative z-10 px-4 py-14 sm:py-16 max-w-4xl mx-auto">
 
-        <p className="text-[10px] sm:text-xs uppercase tracking-[0.12em] text-[var(--color-nothing-red)] mb-2 text-center">Recognition</p>
         <h2 id="achievements-heading" className="font-display text-xl sm:text-2xl font-normal tracking-tight text-white mb-6 sm:mb-8 text-center">Achievements</h2>
 
         <div className="relative space-y-6 sm:space-y-8">
@@ -612,7 +610,7 @@ export default function Home() {
 
               <div className="flex flex-col items-center">
 
-                <span className="w-8 h-8 bg-[var(--color-dark-gray)] border border-[var(--color-medium-gray)] rounded-full flex items-center justify-center text-[var(--color-off-white)] text-xs font-medium z-10">{index + 1}</span>
+                <span className="w-8 h-8 bg-[var(--color-dark-gray)] border border-[var(--color-medium-gray)] rounded-full flex items-center justify-center text-[var(--color-off-white)] text-xs font-normal z-10">{index + 1}</span>
 
                 {index < (showAllAchievements ? resumeData.achievements.length - 1 : Math.min(3, resumeData.achievements.length - 1)) && (
 
@@ -679,7 +677,6 @@ export default function Home() {
 
       <section id="certifications" aria-labelledby="certifications-heading" className="relative z-10 px-4 py-14 sm:py-16 max-w-4xl mx-auto pb-24 sm:pb-32">
 
-        <p className="text-[10px] sm:text-xs uppercase tracking-[0.12em] text-[var(--color-nothing-red)] mb-2 text-center">Credentials</p>
         <h2 id="certifications-heading" className="font-display text-xl sm:text-2xl font-normal tracking-tight text-white mb-6 sm:mb-8 text-center">Certifications</h2>
 
         <div className="relative space-y-6 sm:space-y-8">
@@ -690,7 +687,7 @@ export default function Home() {
 
               <div className="flex flex-col items-center">
 
-                <span className="w-8 h-8 bg-[var(--color-dark-gray)] border border-[var(--color-medium-gray)] rounded-full flex items-center justify-center text-[var(--color-off-white)] text-xs font-medium z-10">{index + 1}</span>
+                <span className="w-8 h-8 bg-[var(--color-dark-gray)] border border-[var(--color-medium-gray)] rounded-full flex items-center justify-center text-[var(--color-off-white)] text-xs font-normal z-10">{index + 1}</span>
 
                 {index < resumeData.certifications.length - 1 && (
 

@@ -57,14 +57,14 @@ export default function ProjectSection({ projects, showAll = false, onToggle }: 
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs uppercase tracking-[0.12em] text-[var(--color-nothing-red)] hover:text-[var(--color-white)] transition-colors"
+                  className="text-xs uppercase tracking-[0.12em] text-[var(--color-white)] hover:text-[var(--color-nothing-red)] transition-colors"
                 >
                   Repository →
                 </a>
                 {project.slug && project.caseStudy ? (
                   <Link
                     href={`/work/${project.slug}`}
-                    className="text-xs uppercase tracking-[0.12em] text-[var(--color-nothing-red)] hover:text-[var(--color-white)] transition-colors"
+                    className="text-xs uppercase tracking-[0.12em] text-[var(--color-white)] hover:text-[var(--color-nothing-red)] transition-colors"
                   >
                     Case study →
                   </Link>
