@@ -25,7 +25,7 @@ export const personalInfo = {
   },
   /** One-line stance under the name — specific beats generic labels */
   tagline: "currently building things at hsbc · previously interned at hsbc and providence",
-  summary: "hello people, i’m vishal. codeforces expert (1734). codechef 5★ (2029). into problem solving and backend engineering. if you’ve made it this far, get a life instead of stalking my profile :) ",
+  summary: "hello people, i’m vishal. codeforces expert (1734). codechef 5★ (2029). into problem solving and backend engineering. if you’ve made it this far, get a life instead of stalking me:) ",
   now: [
     {
       label: "cp",
@@ -96,8 +96,8 @@ export const personalInfo = {
   ] satisfies TasteEntry[],
   /** Locked spine for copy + layout decisions (“broadcast / signal”) */
   metaphorCue: {
-    label: "current process",
-    line: "read the constraint → remove the waste → ship, measure, repeat."
+    label: "broadcast signal",
+    line: "i try to understand the actual problem first, then build the simplest thing that solves it."
   },
   /** Chapter: how you work (Experience → Method → Projects on the page) */
   method: {
