@@ -24,6 +24,7 @@ export const resumeData = {
   tagline: personalInfo.tagline,
   metaphorCue: personalInfo.metaphorCue,
   method: personalInfo.method,
+  now: personalInfo.now,
 
   // Professional
   experience: experience,

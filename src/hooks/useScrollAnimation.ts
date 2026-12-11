@@ -63,19 +63,27 @@ export function useParallax(speed: number = 0.5) {
   const [offset, setOffset] = useState(0)
 
   useEffect(() => {
+    let raf = 0
+
     const handleScroll = () => {
-      if (!ref.current) return
-      const rect = ref.current.getBoundingClientRect()
-      const scrolled = window.scrollY
-      const elementTop = rect.top + scrolled
-      const relativeScroll = scrolled - elementTop + window.innerHeight
-      setOffset(relativeScroll * speed)
+      if (raf) cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        if (!ref.current) return
+        const rect = ref.current.getBoundingClientRect()
+        const scrolled = window.scrollY
+        const elementTop = rect.top + scrolled
+        const relativeScroll = scrolled - elementTop + window.innerHeight
+        setOffset(relativeScroll * speed)
+      })
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
     handleScroll()
 
-    return () => window.removeEventListener('scroll', handleScroll)
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
   }, [speed])
 
   return { ref, offset }

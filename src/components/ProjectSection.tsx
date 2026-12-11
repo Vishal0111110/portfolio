@@ -27,7 +27,7 @@ export default function ProjectSection({ projects, showAll = false, onToggle }: 
                 {String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
               </span>
               <div className="flex flex-col gap-2 mb-3 pr-14">
-                <h3 className="text-lg sm:text-xl font-semibold tracking-tight leading-tight text-white">
+                <h3 className="text-base sm:text-lg font-normal tracking-tight leading-tight text-white">
                   <a
                     href={project.link}
                     target="_blank"

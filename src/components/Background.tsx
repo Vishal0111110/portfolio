@@ -11,7 +11,7 @@ import { useScrollVelocity, type ScrollVelocityState } from '@/hooks/useScrollVe
 const FOG_COLOR = '#0a0a0a'
 const CAMERA_Z = 12
 const BASE_FOV = 70
-const MAX_FOV = 78
+const MAX_FOV = 73
 
 const isCompactDevice =
   typeof window !== 'undefined' &&
@@ -109,7 +109,6 @@ function WarpCamera({
   scrollVelocity: MutableRefObject<ScrollVelocityState>
 }) {
   const fovRef = useRef(BASE_FOV)
-  const shakeSeed = useRef(Math.random() * 100)
   const lightIntensityRef = useRef(0.35)
 
   useFrame(({ camera }, delta) => {
@@ -120,7 +119,7 @@ function WarpCamera({
 
     const { warpSpeed } = scrollVelocity.current
     const targetFov = BASE_FOV + warpSpeed * (MAX_FOV - BASE_FOV)
-    fovRef.current += (targetFov - fovRef.current) * 0.06
+    fovRef.current += (targetFov - fovRef.current) * 0.025
 
     if (Math.abs(camera.fov - fovRef.current) > 0.05) {
       camera.fov = fovRef.current
@@ -131,15 +130,7 @@ function WarpCamera({
     const targetLightIntensity = 0.35 + warpSpeed * 0.8
     lightIntensityRef.current += (targetLightIntensity - lightIntensityRef.current) * 0.08
 
-    // Subtle camera chatter at high warp speeds for hyperspace feel
-    if (warpSpeed > 0.4) {
-      const chatterIntensity = (warpSpeed - 0.4) * 0.015
-      const time = performance.now() * 0.001
-      camera.position.x = (Math.sin(time * 23 + shakeSeed.current) * chatterIntensity +
-                           Math.cos(time * 17 + shakeSeed.current) * chatterIntensity * 0.5)
-      camera.position.y = (Math.cos(time * 19 + shakeSeed.current) * chatterIntensity +
-                           Math.sin(time * 13 + shakeSeed.current) * chatterIntensity * 0.5)
-    }
+    // No camera offset: motion stays in the particles, not the page framing.
   })
 
   return <WarpLight scrollVelocity={scrollVelocity} lightIntensityRef={lightIntensityRef} />
@@ -201,7 +192,7 @@ function StarfieldTunnel({
     // Warp drive: stars flow based on scroll direction - toward viewer when scrolling down, away when scrolling up
     const travelSpeed = (IDLE_DRIFT + warpSpeed * MAX_WARP_SPEED) * direction
     const radialDrift = warpSpeed * 0.03
-    const rotationSpeed = 0.1 + warpSpeed * 0.8
+    const rotationSpeed = 0.035 + warpSpeed * 0.32
 
     // Add wormhole rotation effect
     rotationRef.current += rotationSpeed * dt * direction

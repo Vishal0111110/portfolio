@@ -68,7 +68,7 @@ export default function ExperienceSection({ experience }: { experience: Experien
           >
             {/* Company Header */}
             <div className="mb-4">
-              <h3 className="text-lg font-semibold text-white">{group.company}</h3>
+              <h3 className="text-base sm:text-lg font-normal text-white">{group.company}</h3>
               <p className="text-sm text-gray-400 mt-0.5">{group.location}</p>
             </div>
 
@@ -96,7 +96,7 @@ export default function ExperienceSection({ experience }: { experience: Experien
                     >
                       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-3">
                         <div className="flex-1 min-w-0">
-                          <h4 className="text-base sm:text-lg font-semibold tracking-tight leading-tight text-white mb-1.5">
+                          <h4 className="text-sm sm:text-base font-normal tracking-tight leading-tight text-white mb-1.5">
                             {role.position}
                           </h4>
                           <span className="inline-block px-2 py-0.5 text-[10px] uppercase tracking-[0.2em] bg-gray-800/50 text-gray-300 rounded border border-gray-700">

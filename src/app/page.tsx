@@ -27,6 +27,7 @@ import ExperienceSection from '@/components/ExperienceSection'
 import MethodSection from '@/components/MethodSection'
 
 import ProjectSection from '@/components/ProjectSection'
+import NowSection from '@/components/NowSection'
 import TiltCard from '@/components/TiltCard'
 
 import { CARD_HOVER } from '@/lib/cardHover'
@@ -260,7 +261,7 @@ export default function Home() {
 
             <h1 
 
-              className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal tracking-[0em] text-white cursor-default leading-[1.08]"
+              className="font-display text-[2.25rem] sm:text-[2.75rem] md:text-[3.25rem] lg:text-[4rem] font-normal tracking-[0em] text-white cursor-default leading-[1.08]"
 
               onMouseEnter={(e) => {
 
@@ -448,6 +449,8 @@ export default function Home() {
       <MethodSection method={resumeData.method} />
 
       <ProjectSection projects={resumeData.projects} showAll={showAllProjects} onToggle={() => setShowAllProjects(!showAllProjects)} />
+
+      <NowSection entries={resumeData.now} />
 
 
 

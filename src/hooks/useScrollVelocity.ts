@@ -10,9 +10,9 @@ export interface ScrollVelocityState {
   direction: ScrollDirection
 }
 
-const SCROLL_GAIN = 0.0032
-const MOMENTUM_DECAY = 0.962
-const WARP_LERP = 0.05
+const SCROLL_GAIN = 0.0022
+const MOMENTUM_DECAY = 0.94
+const WARP_LERP = 0.028
 const MAX_MOMENTUM = 1.3
 const IDLE_CUTOFF_MS = 72
 const MOMENTUM_THRESHOLD = 0.008
