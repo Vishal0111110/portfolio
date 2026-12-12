@@ -73,12 +73,12 @@ export default function ExperienceSection({ experience }: { experience: Experien
             </div>
 
             {/* Roles with Timeline */}
-            <div className="relative">
+            <div className="relative border-y border-[var(--color-medium-gray)]/70">
               {/* Vertical Line */}
               <div className="absolute left-3 top-2 bottom-0 w-0.5 bg-gradient-to-b from-gray-600 via-gray-500 to-gray-600" />
-              
+
               {group.roles.map((role, roleIndex) => (
-                <div key={role.position} className="relative pl-8 pb-5 last:pb-0">
+                <div key={role.position} className={`relative pl-8 py-3 border-b border-[var(--color-medium-gray)]/45 last:border-b-0`}>
                   {/* Circular Dot Centered on Line */}
                   <div className={`absolute left-[5.65px] top-4 w-3.5 h-3.5 rounded-full border-2 ${
                     roleIndex === 0 ? 'border-gray-500 bg-white' : 'border-gray-600 bg-gray-800'

@@ -458,7 +458,7 @@ export default function Home() {
 
         <h2 id="skills-heading" className="font-display text-xl sm:text-2xl font-normal tracking-tight text-white mb-4 sm:mb-8">Technical Skills</h2>
 
-            <div className="space-y-4 sm:space-y-8">
+            <div className="border-y border-[var(--color-medium-gray)]/70 space-y-0">
 
                 {SKILL_TIER_KEYS.map((key, tierIndex) => {
 
@@ -471,7 +471,7 @@ export default function Home() {
 
                 return (
 
-                  <TiltCard key={key} className={`${UNIFIED_CARD_CLASS} border-l-2 border-l-[var(--color-nothing-red)]/55 sm:p-6 animate-slide-up stagger-${Math.min(tierIndex + 1, 6)} is-visible`}>
+                  <TiltCard key={key} className={`${UNIFIED_CARD_CLASS} border-l-2 border-l-[var(--color-nothing-red)]/55 border-b border-[var(--color-medium-gray)]/45 last:border-b-0 sm:p-6 animate-slide-up stagger-${Math.min(tierIndex + 1, 6)} is-visible`}>
 
                     <h3 className={`${CARD_TITLE_CLASS} mb-1 flex items-center gap-2`}>
 
@@ -517,23 +517,25 @@ export default function Home() {
 
               <h3 className={SECTION_HEADING_CLASS}>Education</h3>
 
-              <TiltCard className={`group block ${UNIFIED_CARD_INTERACTIVE_CLASS}`}>
-                <a
-                  href="https://drive.google.com/file/d/1bZxGD0N1rcg401EIsZEfSN-EfixDrp0_/view?usp=drive_link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block w-full h-full"
-                >
-                  <p className={SECTION_LABEL_CLASS}>Academics</p>
-                  <h4 className={`${CARD_TITLE_CLASS} text-white`}>{resumeData.education.institution}</h4>
+              <div className="border-y border-[var(--color-medium-gray)]/70">
+                <TiltCard className={`group block ${UNIFIED_CARD_INTERACTIVE_CLASS} border-b border-[var(--color-medium-gray)]/45 last:border-b-0`}>
+                  <a
+                    href="https://drive.google.com/file/d/1bZxGD0N1rcg401EIsZEfSN-EfixDrp0_/view?usp=drive_link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block w-full h-full"
+                  >
+                    <p className={SECTION_LABEL_CLASS}>Academics</p>
+                    <h4 className={`${CARD_TITLE_CLASS} text-white`}>{resumeData.education.institution}</h4>
 
-                  <p className={`${CARD_SUBTEXT_CLASS} mb-1`}>{resumeData.education.degree}</p>
+                    <p className={`${CARD_SUBTEXT_CLASS} mb-1`}>{resumeData.education.degree}</p>
 
-                  <p className="text-sm font-normal leading-relaxed text-[var(--color-accent-gray)]/90">CGPA: {resumeData.education.gpa} • {resumeData.education.period}</p>
+                    <p className="text-sm font-normal leading-relaxed text-[var(--color-accent-gray)]/90">CGPA: {resumeData.education.gpa} • {resumeData.education.period}</p>
 
-                  <p className="text-sm font-normal text-[var(--color-accent-gray)]/80">{resumeData.education.location}</p>
-                </a>
-              </TiltCard>
+                    <p className="text-sm font-normal text-[var(--color-accent-gray)]/80">{resumeData.education.location}</p>
+                  </a>
+                </TiltCard>
+              </div>
 
             </div>
 
@@ -543,49 +545,51 @@ export default function Home() {
             <div>
               <h3 className={SECTION_HEADING_CLASS}>Competitive Programming</h3>
 
-              {/* Total Solved Card */}
-              <TiltCard className={`${UNIFIED_CARD_CLASS} mb-4`}>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className={SECTION_LABEL_CLASS}>Problems Solved</p>
-                    <p className="font-display text-xl sm:text-2xl font-normal tracking-tight text-white">{resumeData.cpStats?.totalSolved || 2500}+</p>
+              <div className="border-y border-[var(--color-medium-gray)]/70">
+                {/* Total Solved Card */}
+                <TiltCard className={`${UNIFIED_CARD_CLASS} border-b border-[var(--color-medium-gray)]/45 last:border-b-0 mb-0`}>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className={SECTION_LABEL_CLASS}>Problems Solved</p>
+                      <p className="font-display text-xl sm:text-2xl font-normal tracking-tight text-white">{resumeData.cpStats?.totalSolved || 2500}+</p>
+                    </div>
                   </div>
-                </div>
-              </TiltCard>
+                </TiltCard>
 
-              {/* Platform Rankings */}
-              <div className="space-y-3 mb-4">
-                {resumeData.cpStats?.bestRankings?.map((profile, index) => (
-                  <TiltCard key={index} className={`${UNIFIED_CARD_INTERACTIVE_CLASS} p-3 sm:p-4 animate-slide-up stagger-${Math.min(index + 1, 6)} is-visible`}>
-                    <a
-                      href={profile.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block w-full h-full"
-                    >
-                      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
-                        <div className="flex items-center gap-3">
-                          <span className={CARD_TITLE_CLASS}>{profile.platform}</span>
-                          <span className="text-xs px-2 py-0.5 bg-[var(--color-dark-gray)] rounded-full text-[var(--color-accent-gray)] tracking-[0.03em]">{profile.rank}</span>
+                {/* Platform Rankings */}
+                <div className="space-y-0">
+                  {resumeData.cpStats?.bestRankings?.map((profile, index) => (
+                    <TiltCard key={index} className={`${UNIFIED_CARD_INTERACTIVE_CLASS} p-3 sm:p-4 border-b border-[var(--color-medium-gray)]/45 last:border-b-0 animate-slide-up stagger-${Math.min(index + 1, 6)} is-visible`}>
+                      <a
+                        href={profile.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block w-full h-full"
+                      >
+                        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+                          <div className="flex items-center gap-3">
+                            <span className={CARD_TITLE_CLASS}>{profile.platform}</span>
+                            <span className="text-xs px-2 py-0.5 bg-[var(--color-dark-gray)] rounded-full text-[var(--color-accent-gray)] tracking-[0.03em]">{profile.rank}</span>
+                          </div>
+                          <span className="text-[var(--color-nothing-red)] text-sm tracking-[0.02em]">{profile.rating}</span>
                         </div>
-                        <span className="text-[var(--color-nothing-red)] text-sm tracking-[0.02em]">{profile.rating}</span>
-                      </div>
-                    </a>
-                  </TiltCard>
-                ))}
-              </div>
-
-              {/* Favorite Topics */}
-              <TiltCard className={UNIFIED_CARD_CLASS}>
-                <p className={SECTION_LABEL_CLASS}>Favorite Topics</p>
-                <div className="flex flex-wrap gap-2">
-                  {resumeData.cpStats?.favoriteTopics?.slice(0, 6).map((topic, index) => (
-                    <TiltCard key={index} className="text-xs inline-block px-2 py-1 bg-[var(--color-dark-gray)] rounded-lg text-[var(--color-off-white)] tracking-[0.01em] max-w-max">
-                      {topic}
+                      </a>
                     </TiltCard>
                   ))}
                 </div>
-              </TiltCard>
+
+                {/* Favorite Topics */}
+                <TiltCard className={`${UNIFIED_CARD_CLASS} border-b border-[var(--color-medium-gray)]/45 last:border-b-0`}>
+                  <p className={SECTION_LABEL_CLASS}>Favorite Topics</p>
+                  <div className="flex flex-wrap gap-2">
+                    {resumeData.cpStats?.favoriteTopics?.slice(0, 6).map((topic, index) => (
+                      <TiltCard key={index} className="text-xs inline-block px-2 py-1 bg-[var(--color-dark-gray)] rounded-lg text-[var(--color-off-white)] tracking-[0.01em] max-w-max">
+                        {topic}
+                      </TiltCard>
+                    ))}
+                  </div>
+                </TiltCard>
+              </div>
             </div>
 
           </div>
@@ -602,11 +606,11 @@ export default function Home() {
 
         <h2 id="achievements-heading" className="font-display text-xl sm:text-2xl font-normal tracking-tight text-white mb-6 sm:mb-8 text-center">Achievements</h2>
 
-        <div className="relative space-y-6 sm:space-y-8">
+        <div className="relative border-y border-[var(--color-medium-gray)]/70 space-y-0">
 
           {resumeData.achievements.slice(0, showAllAchievements ? undefined : 4).map((achievement, index) => (
 
-            <div key={index} className="relative flex items-start">
+            <div key={index} className={`relative flex items-start border-b border-[var(--color-medium-gray)]/45 last:border-b-0 py-3`}>
 
               <div className="flex flex-col items-center">
 
@@ -679,11 +683,11 @@ export default function Home() {
 
         <h2 id="certifications-heading" className="font-display text-xl sm:text-2xl font-normal tracking-tight text-white mb-6 sm:mb-8 text-center">Certifications</h2>
 
-        <div className="relative space-y-6 sm:space-y-8">
+        <div className="relative border-y border-[var(--color-medium-gray)]/70 space-y-0">
 
           {resumeData.certifications.map((cert, index) => (
 
-            <div key={index} className="relative flex items-start">
+            <div key={index} className={`relative flex items-start border-b border-[var(--color-medium-gray)]/45 last:border-b-0 py-3`}>
 
               <div className="flex flex-col items-center">
 

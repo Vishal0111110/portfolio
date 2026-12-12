@@ -14,13 +14,15 @@ export default function MethodSection({ method }: { method: Method }) {
       title={method.title}
       blurb={method.blurb}
     >
-      <TiltCard className={`glass-mono rounded-xl p-4 sm:p-5 space-y-4 ${CARD_HOVER}`}>
-        {method.paragraphs.map((paragraph, i) => (
-          <p key={i} className="text-sm font-normal text-[var(--color-off-white)] leading-[1.6]">
-            {paragraph}
-          </p>
-        ))}
-      </TiltCard>
+      <div className="border-y border-[var(--color-medium-gray)]/70">
+        <TiltCard className={`glass-mono rounded-xl p-4 sm:p-5 space-y-4 border-b border-[var(--color-medium-gray)]/45 last:border-b-0 ${CARD_HOVER}`}>
+          {method.paragraphs.map((paragraph, i) => (
+            <p key={i} className="text-sm font-normal text-[var(--color-off-white)] leading-[1.6]">
+              {paragraph}
+            </p>
+          ))}
+        </TiltCard>
+      </div>
     </ChapterSection>
   )
 }

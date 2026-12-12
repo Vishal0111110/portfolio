@@ -13,14 +13,14 @@ export default function ProjectSection({ projects, showAll = false, onToggle }: 
       title="Projects"
       blurb="Built with real constraints, refined with real feedback. Start with the outcome, then open the repo for details."
     >
-      <div className="relative space-y-4 sm:space-y-6">
+      <div className="relative border-y border-[var(--color-medium-gray)]/70">
         {projects.slice(0, showAll ? undefined : 3).map((project, index) => {
           const metaParts = [project.role, project.tech, project.date].filter(Boolean)
           const meta = metaParts.join(' · ')
           return (
             <TiltCard
               key={`${project.name}-${index}`}
-              className={`glass-mono p-4 sm:p-5 rounded-xl ${CARD_HOVER} touch-manipulation mobile-card relative overflow-hidden animate-slide-up stagger-${Math.min(index + 1, 6)} is-visible`}
+              className={`glass-mono p-4 sm:p-5 rounded-xl border-b border-[var(--color-medium-gray)]/45 last:border-b-0 ${CARD_HOVER} touch-manipulation mobile-card relative overflow-hidden animate-slide-up stagger-${Math.min(index + 1, 6)} is-visible`}
             >
               <article className="block w-full h-full">
               <span className="absolute top-4 right-4 text-[10px] tracking-[0.08em] text-[var(--color-nothing-red)] tabular-nums opacity-80">
